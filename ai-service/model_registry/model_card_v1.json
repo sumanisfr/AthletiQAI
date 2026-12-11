@@ -1,0 +1,46 @@
+{
+  "modelVersion": "1.0.0-synthetic-prototype",
+  "selectedModel": "ridge_regression",
+  "trainedAt": "2026-12-11T04:58:58.367263+00:00",
+  "datasetDetails": {
+    "isSynthetic": true,
+    "totalRows": 600,
+    "uniqueAthletes": 150,
+    "trainRows": 360,
+    "validationRows": 120,
+    "testRows": 120,
+    "splitStrategy": "Athlete-grouped shuffle split (GroupShuffleSplit) to prevent athlete leakage; StandardScaler fit exclusively on training partition.",
+    "note": "Trained on synthetic demonstration data for pipeline validation. Not evidence of real-world predictive accuracy."
+  },
+  "validationComparison": [
+    {
+      "modelName": "ridge_regression",
+      "valMAE": 2.2666,
+      "valRMSE": 2.7555,
+      "valR2": 0.9307
+    },
+    {
+      "modelName": "random_forest",
+      "valMAE": 2.6409,
+      "valRMSE": 3.2749,
+      "valR2": 0.9021
+    },
+    {
+      "modelName": "gradient_boosting",
+      "valMAE": 2.5356,
+      "valRMSE": 3.1202,
+      "valR2": 0.9111
+    }
+  ],
+  "testMetrics": {
+    "testMAE": 2.0456,
+    "testRMSE": 2.6754,
+    "testR2": 0.9368
+  },
+  "explainabilityMethod": "SHAP (TreeExplainer for tree ensembles, LinearExplainer for Ridge) computed on scaled feature inputs.",
+  "intendedUse": "Prototype next-cycle performance trend estimation in academic demonstration mode.",
+  "limitations": [
+    "Model is trained on synthetic data rather than longitudinal verified athlete datasets.",
+    "Must not be used for high-stakes selection decisions or presented as certified predictive accuracy."
+  ]
+}

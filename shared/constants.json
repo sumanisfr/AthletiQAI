@@ -1,0 +1,82 @@
+{
+  "platform": {
+    "name": "AthletiQ AI",
+    "tagline": "Discover Talent. Measure Performance. Unlock Potential.",
+    "institution": "Indira Gandhi Institute of Technology, Sarang",
+    "department": "CSEA",
+    "course": "B.Tech Computer Science and Engineering",
+    "projectGroup": "G4",
+    "projectGuide": "Dr. Biswanath Sethi"
+  },
+  "roles": ["athlete", "coach", "scout", "organization", "admin"],
+  "publicRegistrationRoles": ["athlete", "coach", "scout", "organization"],
+  "organizationTypes": [
+    "academy",
+    "school",
+    "college",
+    "club",
+    "tournament_organizer",
+    "sports_organization"
+  ],
+  "sports": ["cricket", "football", "basketball", "athletics"],
+  "verificationCategories": [
+    "self_reported",
+    "coach_verified",
+    "academy_verified",
+    "tournament_verified",
+    "admin_verified"
+  ],
+  "verificationStatuses": [
+    "pending_review",
+    "approved",
+    "rejected",
+    "changes_requested",
+    "revoked",
+    "expired"
+  ],
+  "connectionStatuses": ["pending", "accepted", "declined", "cancelled", "blocked"],
+  "applicationStatuses": [
+    "applied",
+    "under_review",
+    "shortlisted",
+    "trial_invited",
+    "selected",
+    "rejected",
+    "withdrawn"
+  ],
+  "discoveryCategories": [
+    "emerging_talent",
+    "rapidly_improving",
+    "consistent_performer",
+    "high_performance",
+    "needs_more_evidence"
+  ],
+  "scoringConfig": {
+    "formulaVersion": "1.0.0",
+    "benchmarkVersion": "2026.1-demo",
+    "minObservationsConsistency": 5,
+    "minObservationsImprovementPerPeriod": 3,
+    "minMetricsCoverageRatio": 0.5,
+    "talentDiscoveryWeights": {
+      "performance": 0.5,
+      "improvement": 0.3,
+      "consistency": 0.2
+    }
+  },
+  "errorCodes": {
+    "VALIDATION_ERROR": "VALIDATION_ERROR",
+    "UNAUTHORIZED": "UNAUTHORIZED",
+    "FORBIDDEN": "FORBIDDEN",
+    "NOT_FOUND": "NOT_FOUND",
+    "CONFLICT": "CONFLICT",
+    "DUPLICATE_SUBMISSION": "DUPLICATE_SUBMISSION",
+    "RATE_LIMITED": "RATE_LIMITED",
+    "AI_SERVICE_UNAVAILABLE": "AI_SERVICE_UNAVAILABLE",
+    "INSUFFICIENT_DATA": "INSUFFICIENT_DATA",
+    "INVALID_SPORT_METRICS": "INVALID_SPORT_METRICS",
+    "SELF_VERIFICATION_FORBIDDEN": "SELF_VERIFICATION_FORBIDDEN",
+    "INVALID_STATE_TRANSITION": "INVALID_STATE_TRANSITION",
+    "UPLOAD_VALIDATION_FAILED": "UPLOAD_VALIDATION_FAILED",
+    "INTERNAL_ERROR": "INTERNAL_ERROR"
+  }
+}

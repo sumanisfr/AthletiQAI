@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.local
+backend/.storage/
+ai-service/model_registry/*.joblib
+ai-service/model_registry/*.keras
+playwright-report/
+test-results/
+coverage/
+*.log
+*.tsbuildinfo
