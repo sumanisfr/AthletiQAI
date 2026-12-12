@@ -17,7 +17,7 @@ jobs:
       - run: pip install -r ai-service/requirements.txt
       - name: Run AI service tests
         working-directory: ai-service
-        run: pytest tests -v
+        run: python -m pytest tests -v
 
   backend-tests-and-build:
     runs-on: ubuntu-latest
