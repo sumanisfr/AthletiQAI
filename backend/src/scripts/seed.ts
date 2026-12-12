@@ -207,9 +207,9 @@ function buildMetricsForProfile(
 }
 
 export async function seedDatabase(options: { silent?: boolean } = {}): Promise<void> {
-  if (env.nodeEnv === "production" || !env.allowDemoSeed) {
+  if (!env.allowDemoSeed) {
     if (!options.silent) {
-      logger.warn("Demo seeding is disabled in production or ALLOW_DEMO_SEED=false");
+      logger.warn("Demo seeding skipped because ALLOW_DEMO_SEED is not enabled");
     }
     return;
   }
