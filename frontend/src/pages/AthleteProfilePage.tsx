@@ -31,7 +31,10 @@ export function AthleteProfilePage() {
   const [error, setError] = useState("");
   const [docTitle, setDocTitle] = useState("");
   const [docFile, setDocFile] = useState<File | null>(null);
+  const [achTitle, setAchTitle] = useState("");
+  const [achComp, setAchComp] = useState("");
   const [noteText, setNoteText] = useState("");
+  const [shareFeedback, setShareFeedback] = useState(user?.role === "coach");
 
   const profileQuery = useQuery({
     queryKey: ["athlete-profile", id ?? "me"],
@@ -75,7 +78,15 @@ export function AthleteProfilePage() {
   const profile: AthleteProfile = profileQuery.data.profile;
   const records = profileQuery.data.records ?? profileQuery.data.recentRecords ?? [];
   const achievements = profileQuery.data.achievements ?? [];
+  const coachFeedback: Array<{
+    _id: string;
+    content: string;
+    createdAt: string;
+    authorUserId?: { fullName?: string; role?: string };
+  }> = profileQuery.data.coachFeedback ?? [];
   const initials = profile.fullName
+    .replace(/\([^)]*\)/g, "")
+    .trim()
     .split(/\s+/)
     .slice(0, 2)
     .map((p) => p[0])
@@ -136,12 +147,50 @@ export function AthleteProfilePage() {
     }
   };
 
+  const handleAddAchievement = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!achTitle.trim()) return;
+    setError("");
+    setMsg("");
+    try {
+      await api.post("/athletes/me/achievements", {
+        title: achTitle,
+        sport: profile.primarySport || profile.sports[0] || "athletics",
+        competitionName: achComp.trim() || "Portfolio Entry",
+        level: profile.competitionLevel || "district",
+        achievedAt: new Date().toISOString(),
+      });
+      setAchTitle("");
+      setAchComp("");
+      setMsg("Achievement recorded!");
+      await qc.invalidateQueries({ queryKey: ["athlete-profile", "me"] });
+    } catch (err) {
+      setError(extractApiError(err));
+    }
+  };
+
   const handleSaveNote = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!noteText.trim() || !id) return;
-    await api.post("/scouting-notes", { athleteId: id, content: noteText });
-    setNoteText("");
-    await qc.invalidateQueries({ queryKey: ["scouting-notes", id] });
+    setError("");
+    setMsg("");
+    try {
+      await api.post("/scouting-notes", {
+        athleteId: id,
+        content: noteText,
+        isPrivate: user?.role === "coach" ? !shareFeedback : true,
+      });
+      setNoteText("");
+      setMsg(
+        user?.role === "coach" && shareFeedback
+          ? "Coach feedback shared with athlete."
+          : "Private scouting note saved."
+      );
+      await qc.invalidateQueries({ queryKey: ["scouting-notes", id] });
+      await qc.invalidateQueries({ queryKey: ["athlete-profile", id] });
+    } catch (err) {
+      setError(extractApiError(err));
+    }
   };
 
   return (
@@ -345,10 +394,30 @@ export function AthleteProfilePage() {
         )}
 
         {(tab === "overview" || tab === "achievements") && (
-          <Card className="space-y-3">
+          <Card className="space-y-4">
             <h2 className="font-display text-lg font-bold">
               Evidence & achievements ({achievements.length})
             </h2>
+            {isSelf && (
+              <form onSubmit={handleAddAchievement} className="grid gap-2 sm:grid-cols-3">
+                <input
+                  required
+                  value={achTitle}
+                  onChange={(e) => setAchTitle(e.target.value)}
+                  placeholder="Achievement title (e.g. District 100m Gold)"
+                  className={inputClassName}
+                />
+                <input
+                  value={achComp}
+                  onChange={(e) => setAchComp(e.target.value)}
+                  placeholder="Competition name"
+                  className={inputClassName}
+                />
+                <Button type="submit" size="sm" className="self-end">
+                  Add Achievement
+                </Button>
+              </form>
+            )}
             {achievements.length === 0 ? (
               <p className="text-sm text-[#64748B] dark:text-[#A4B7CE]">
                 No achievements added yet.
@@ -383,6 +452,28 @@ export function AthleteProfilePage() {
                 )}
               </div>
             )}
+          </Card>
+        )}
+
+        {coachFeedback.length > 0 && (
+          <Card className="space-y-3">
+            <h2 className="font-display text-lg font-bold">
+              Coach performance feedback ({coachFeedback.length})
+            </h2>
+            <div className="space-y-2">
+              {coachFeedback.map((fb) => (
+                <div
+                  key={fb._id}
+                  className="rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                >
+                  <p>{fb.content}</p>
+                  <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#A4B7CE]">
+                    {fb.authorUserId?.fullName ?? "Verified Coach"} •{" "}
+                    {new Date(fb.createdAt).toLocaleDateString()}
+                  </p>
+                </div>
+              ))}
+            </div>
           </Card>
         )}
 
@@ -467,29 +558,52 @@ export function AthleteProfilePage() {
           </Card>
         )}
 
-        {/* Private Scouting Notes for Coaches/Scouts */}
+        {/* Coach Feedback / Private Scouting Notes */}
         {!isSelf && ["coach", "scout", "organization"].includes(user?.role ?? "") && (
           <Card className="space-y-3">
             <h2 className="font-display text-lg font-bold">
-              Private Scouting Notes (Only Visible to You)
+              {user?.role === "coach"
+                ? "Coaching Feedback & Private Notes"
+                : "Private Scouting Notes (Only Visible to You)"}
             </h2>
-            <form onSubmit={handleSaveNote} className="flex gap-2">
-              <input
-                value={noteText}
-                onChange={(e) => setNoteText(e.target.value)}
-                placeholder="Add private evaluation observation..."
-                className={inputClassName}
-              />
-              <Button type="submit">Save Note</Button>
+            <form onSubmit={handleSaveNote} className="space-y-2">
+              <div className="flex gap-2">
+                <input
+                  value={noteText}
+                  onChange={(e) => setNoteText(e.target.value)}
+                  placeholder={
+                    user?.role === "coach"
+                      ? "Write structured performance feedback or private note..."
+                      : "Add private evaluation observation..."
+                  }
+                  className={inputClassName}
+                />
+                <Button type="submit">Save</Button>
+              </div>
+              {user?.role === "coach" && (
+                <label className="flex items-center gap-2 text-xs text-[#64748B] dark:text-[#A4B7CE]">
+                  <input
+                    type="checkbox"
+                    checked={shareFeedback}
+                    onChange={(e) => setShareFeedback(e.target.checked)}
+                  />
+                  <span>Share with athlete as public Coach Feedback</span>
+                </label>
+              )}
             </form>
             <div className="space-y-2">
               {(notesQuery.data ?? []).map(
-                (n: { _id: string; content: string; createdAt: string }) => (
+                (n: { _id: string; content: string; isPrivate?: boolean; createdAt: string }) => (
                   <div
                     key={n._id}
                     className="rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
                   >
-                    <p>{n.content}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <p>{n.content}</p>
+                      <Badge tone={n.isPrivate === false ? "emerald" : "neutral"}>
+                        {n.isPrivate === false ? "Shared Feedback" : "Private"}
+                      </Badge>
+                    </div>
                     <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#A4B7CE]">
                       {new Date(n.createdAt).toLocaleString()}
                     </p>

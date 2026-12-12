@@ -413,6 +413,11 @@ export function AdminConsolePage() {
     queryFn: async () => (await api.get("/admin/audit-logs")).data.data.logs,
   });
 
+  const configQuery = useQuery({
+    queryKey: ["admin-config"],
+    queryFn: async () => (await api.get("/admin/config")).data.data,
+  });
+
   const handleToggleUserStatus = async (userId: string, nextStatus: "active" | "suspended") => {
     setError("");
     setMsg("");
@@ -708,6 +713,39 @@ export function AdminConsolePage() {
               </tbody>
             </table>
           </div>
+        </Card>
+
+        {/* Sport & Scoring Configuration */}
+        <Card className="space-y-3">
+          <h2 className="font-display text-lg font-bold">Sport schemas & scoring configuration</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {(configQuery.data?.sports ?? []).map(
+              (s: { id: string; name: string; schemaVersion: string; active: boolean }) => (
+                <div
+                  key={s.id}
+                  className="rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold">{s.name}</span>
+                    <Badge tone={s.active ? "emerald" : "neutral"}>
+                      {s.active ? "Active" : "Paused"}
+                    </Badge>
+                  </div>
+                  <p className="mt-1 text-[#64748B] dark:text-[#A4B7CE]">
+                    Schema v{s.schemaVersion}
+                  </p>
+                </div>
+              )
+            )}
+          </div>
+          {(configQuery.data?.scoringConfigs ?? []).slice(0, 1).map(
+            (cfg: { formulaVersion: string; minConsistencyObservations?: number }) => (
+              <p key={cfg.formulaVersion} className="text-xs text-[#64748B] dark:text-[#A4B7CE]">
+                Active Formula: <strong>v{cfg.formulaVersion}</strong> • Consistency min observations:{" "}
+                {cfg.minConsistencyObservations ?? 5}
+              </p>
+            )
+          )}
         </Card>
 
         {/* Append-only Audit Trail */}

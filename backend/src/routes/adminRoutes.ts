@@ -8,11 +8,13 @@ import {
   ProfessionalProfileModel,
 } from "../models/Profiles.js";
 import { PerformanceRecordModel } from "../models/Performance.js";
+import { ScoringConfigurationModel, SportModel } from "../models/SportsAndScoring.js";
 import { AuditLogModel, RefreshSessionModel, UserModel } from "../models/User.js";
 import { AnalysisJobModel, VerificationRequestModel } from "../models/VerificationAndMedia.js";
 import { UserReportModel } from "../models/DiscoveryAndNetworking.js";
 import { checkAiHealth } from "../services/aiClient.js";
 import { pushNotification, recordAudit } from "../services/auditService.js";
+import { escapeRegex } from "../utils/accessControl.js";
 import { AppError, ErrorCodes, okResponse } from "../utils/errors.js";
 
 const router = Router();
@@ -76,7 +78,8 @@ router.get("/users", async (req: Request, res: Response, next: NextFunction) => 
     const filter: Record<string, unknown> = {};
     if (role) filter.role = role;
     if (q) {
-      filter.$or = [{ fullName: new RegExp(q, "i") }, { email: new RegExp(q, "i") }];
+      const safeRegex = new RegExp(escapeRegex(q), "i");
+      filter.$or = [{ fullName: safeRegex }, { email: safeRegex }];
     }
     const users = await UserModel.find(filter).sort({ createdAt: -1 }).limit(100).lean();
     res.json(okResponse({ users }));
@@ -259,6 +262,18 @@ router.get("/audit-logs", async (_req: Request, res: Response, next: NextFunctio
   try {
     const logs = await AuditLogModel.find().sort({ createdAt: -1 }).limit(100).lean();
     res.json(okResponse({ logs }));
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get("/config", async (_req: Request, res: Response, next: NextFunction) => {
+  try {
+    const [sports, scoringConfigs] = await Promise.all([
+      SportModel.find().sort({ id: 1 }).lean(),
+      ScoringConfigurationModel.find().sort({ createdAt: -1 }).lean(),
+    ]);
+    res.json(okResponse({ sports, scoringConfigs }));
   } catch (err) {
     next(err);
   }

@@ -7,6 +7,7 @@ import { AiEvaluationModel, PerformanceRecordModel } from "../models/Performance
 import { UserModel } from "../models/User.js";
 import { validateRecordWithAi } from "../services/aiClient.js";
 import { recordAudit } from "../services/auditService.js";
+import { assertCanViewAthleteProfile } from "../utils/accessControl.js";
 import { AppError, ErrorCodes, okResponse } from "../utils/errors.js";
 
 const router = Router();
@@ -273,9 +274,10 @@ router.get("/:id", requireAuth, async (req: Request, res: Response, next: NextFu
     if (!record) throw new AppError(404, ErrorCodes.NOT_FOUND, "Performance record not found");
 
     const isOwner = record.userId.toString() === req.user!.userId;
-    const isStaff = ["coach", "scout", "organization", "admin"].includes(req.user!.role);
-    if (!isOwner && !isStaff) {
-      throw new AppError(403, ErrorCodes.FORBIDDEN, "Not authorized to view this record");
+    if (!isOwner && req.user!.role !== "admin") {
+      const athlete = await AthleteProfileModel.findById(record.athleteId).lean();
+      if (!athlete) throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
+      await assertCanViewAthleteProfile(athlete, req);
     }
     res.json(okResponse({ record }));
   } catch (err) {

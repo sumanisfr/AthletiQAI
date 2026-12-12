@@ -7,6 +7,7 @@ import { AnalysisJobModel } from "../models/VerificationAndMedia.js";
 import { fetchMlModelCard } from "../services/aiClient.js";
 import { runAndPersistEvaluation } from "../services/evaluationService.js";
 import { enqueueJob } from "../services/jobQueueService.js";
+import { assertCanViewAthleteProfile } from "../utils/accessControl.js";
 import { AppError, ErrorCodes, okResponse } from "../utils/errors.js";
 
 const router = Router();
@@ -27,6 +28,9 @@ router.post("/", requireAuth, async (req: Request, res: Response, next: NextFunc
       athlete = await AthleteProfileModel.findOne({ userId: req.user!.userId }).lean();
     } else if (body.athleteId) {
       athlete = await AthleteProfileModel.findById(body.athleteId).lean();
+      if (athlete) {
+        await assertCanViewAthleteProfile(athlete, req);
+      }
     }
     if (!athlete) {
       throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
@@ -87,10 +91,12 @@ router.get("/:id", requireAuth, async (req: Request, res: Response, next: NextFu
     const evaluation = await AiEvaluationModel.findById(req.params.id).lean();
     if (!evaluation) throw new AppError(404, ErrorCodes.NOT_FOUND, "Evaluation not found");
     if (
-      req.user!.role === "athlete" &&
-      evaluation.userId.toString() !== req.user!.userId
+      evaluation.userId.toString() !== req.user!.userId &&
+      req.user!.role !== "admin"
     ) {
-      throw new AppError(403, ErrorCodes.FORBIDDEN, "Not authorized to view another athlete's evaluation");
+      const athlete = await AthleteProfileModel.findById(evaluation.athleteId).lean();
+      if (!athlete) throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
+      await assertCanViewAthleteProfile(athlete, req);
     }
     res.json(okResponse({ evaluation }));
   } catch (err) {
@@ -106,10 +112,12 @@ router.get(
       const evaluation = await AiEvaluationModel.findById(req.params.id).lean();
       if (!evaluation) throw new AppError(404, ErrorCodes.NOT_FOUND, "Evaluation not found");
       if (
-        req.user!.role === "athlete" &&
-        evaluation.userId.toString() !== req.user!.userId
+        evaluation.userId.toString() !== req.user!.userId &&
+        req.user!.role !== "admin"
       ) {
-        throw new AppError(403, ErrorCodes.FORBIDDEN, "Not authorized to view this explanation");
+        const athlete = await AthleteProfileModel.findById(evaluation.athleteId).lean();
+        if (!athlete) throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
+        await assertCanViewAthleteProfile(athlete, req);
       }
       res.json(
         okResponse({

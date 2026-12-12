@@ -19,6 +19,10 @@ import {
   validateMagicBytes,
   verifySignedMediaToken,
 } from "../services/storageService.js";
+import {
+  assertApprovedProfessionalOrAdmin,
+  assertCanViewAthleteProfile,
+} from "../utils/accessControl.js";
 import { AppError, ErrorCodes, okResponse } from "../utils/errors.js";
 
 const router = Router();
@@ -78,10 +82,26 @@ router.post(
 
 router.get("/videos", requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const filter =
-      req.user!.role === "athlete" ? { userId: req.user!.userId } : {};
-    const videos = await VideoUploadModel.find(filter).sort({ createdAt: -1 }).limit(30).lean();
-    res.json(okResponse({ videos }));
+    if (req.user!.role === "athlete") {
+      const videos = await VideoUploadModel.find({ userId: req.user!.userId })
+        .sort({ createdAt: -1 })
+        .limit(30)
+        .lean();
+      res.json(okResponse({ videos }));
+      return;
+    }
+
+    await assertApprovedProfessionalOrAdmin(req);
+    const videos = await VideoUploadModel.find({})
+      .populate("athleteId", "visibility fullName")
+      .sort({ createdAt: -1 })
+      .limit(30)
+      .lean();
+    const visibleVideos = videos.filter((v) => {
+      const ath = v.athleteId as unknown as { visibility?: string } | null;
+      return req.user!.role === "admin" || (ath && ath.visibility !== "private");
+    });
+    res.json(okResponse({ videos: visibleVideos }));
   } catch (err) {
     next(err);
   }
@@ -147,9 +167,10 @@ router.get(
       const video = await VideoUploadModel.findById(req.params.id).lean();
       if (!video) throw new AppError(404, ErrorCodes.NOT_FOUND, "Video not found");
       const isOwner = video.userId.toString() === req.user!.userId;
-      const isStaff = ["coach", "scout", "organization", "admin"].includes(req.user!.role);
-      if (!isOwner && !isStaff) {
-        throw new AppError(403, ErrorCodes.FORBIDDEN, "Not authorized");
+      if (!isOwner && req.user!.role !== "admin") {
+        const athlete = await AthleteProfileModel.findById(video.athleteId).lean();
+        if (!athlete) throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
+        await assertCanViewAthleteProfile(athlete, req);
       }
 
       const videoUrl = await getSignedDownloadUrl(video.storageKey, 300);
@@ -181,6 +202,9 @@ router.post("/reports", requireAuth, async (req: Request, res: Response, next: N
 
     if (req.user!.role === "athlete" && athlete.userId.toString() !== req.user!.userId) {
       throw new AppError(403, ErrorCodes.FORBIDDEN, "You can only generate reports for your own profile");
+    }
+    if (req.user!.role !== "athlete" && req.user!.role !== "admin") {
+      await assertCanViewAthleteProfile(athlete, req);
     }
 
     const allRecords = await PerformanceRecordModel.find({

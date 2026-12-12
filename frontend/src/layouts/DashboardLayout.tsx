@@ -111,38 +111,38 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         to: "/discovery",
         label: "Discover",
         icon: Compass,
-        roles: ["coach", "scout", "organization", "admin"],
+        roles: ["coach", "scout", "organization"],
       },
       {
         to: "/discovery/emerging",
         label: "Emerging talent",
         icon: Sparkles,
-        roles: ["coach", "scout", "organization", "admin"],
+        roles: ["coach", "scout", "organization"],
       },
       {
         to: "/compare",
         label: "Shortlists",
         icon: BarChart3,
-        roles: ["coach", "scout", "organization", "admin"],
+        roles: ["coach", "scout", "organization"],
       },
       {
         to: "/messages",
         label: "Messages",
         icon: MessageSquare,
-        roles: ["athlete", "coach", "scout", "organization", "admin"],
+        roles: ["athlete", "coach", "scout", "organization"],
       },
       {
         to: "/opportunities",
         label: "Opportunities",
         icon: Briefcase,
-        roles: ["athlete", "coach", "scout", "organization", "admin"],
+        roles: ["athlete", "coach", "organization"],
       },
       {
         to: "/reports/latest",
         matchPrefix: "/reports",
         label: "Reports",
         icon: FileText,
-        roles: ["athlete", "coach", "scout", "organization", "admin"],
+        roles: ["athlete", "scout", "organization"],
       },
       {
         to: "/methodology",
@@ -180,22 +180,39 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
   const mobileTabs = useMemo(() => {
     const overviewTo = getOverviewRoute(user?.role);
-    const isAthlete = user?.role === "athlete";
-    const isAdmin = user?.role === "admin";
+    const role = user?.role;
+    if (role === "admin") {
+      return [
+        { to: overviewTo, label: "Home", icon: Home },
+        { to: "/evidence", label: "Verify", icon: Shield },
+        { to: "/methodology", label: "Config", icon: Sparkles },
+        { to: "/settings", label: "Settings", icon: Settings },
+      ];
+    }
+    if (role === "scout") {
+      return [
+        { to: overviewTo, label: "Home", icon: Home },
+        { to: "/compare", label: "Compare", icon: BarChart3 },
+        { to: "/discovery", label: "Discover", icon: Compass },
+        { to: "/messages", label: "Inbox", icon: MessageSquare },
+        { to: "/reports/latest", label: "Reports", icon: FileText },
+      ];
+    }
+    if (role === "coach" || role === "organization") {
+      return [
+        { to: overviewTo, label: "Home", icon: Home },
+        { to: "/evidence", label: "Verify", icon: Shield },
+        { to: "/discovery", label: "Discover", icon: Compass },
+        { to: "/messages", label: "Inbox", icon: MessageSquare },
+        { to: "/opportunities", label: "Trials", icon: Briefcase },
+      ];
+    }
     return [
       { to: overviewTo, label: "Home", icon: Home },
-      {
-        to: isAthlete ? "/performance" : isAdmin ? "/admin/dashboard" : "/compare",
-        label: "Stats",
-        icon: Activity,
-      },
-      {
-        to: isAthlete ? "/opportunities" : "/discovery",
-        label: "Discover",
-        icon: Compass,
-      },
+      { to: "/performance", label: "Stats", icon: Activity },
+      { to: "/opportunities", label: "Trials", icon: Compass },
       { to: "/messages", label: "Inbox", icon: MessageSquare },
-      { to: isAthlete ? "/profile" : "/settings", label: "Profile", icon: Award },
+      { to: "/profile", label: "Profile", icon: Award },
     ];
   }, [user?.role]);
 

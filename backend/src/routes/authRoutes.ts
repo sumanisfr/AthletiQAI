@@ -585,14 +585,14 @@ router.get("/me", requireAuth, async (req: Request, res: Response, next: NextFun
 });
 
 router.get("/demo-accounts", (_req: Request, res: Response) => {
-  if (!env.enableDemoAccounts || env.nodeEnv === "production") {
+  if (!env.enableDemoAccounts) {
     res.json(okResponse({ enabled: false, accounts: [] }));
     return;
   }
   res.json(
     okResponse({
       enabled: true,
-      note: "Local synthetic demonstration accounts only (disabled in production).",
+      note: "Synthetic demonstration accounts enabled for showcase environments only.",
       defaultPassword: env.demoSeedPassword,
       accounts: [
         { role: "athlete", email: "arjun.athlete@demo.athletiq.local", label: "Emerging Athletics Sprinter" },

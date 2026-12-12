@@ -182,9 +182,9 @@ export function LoginPage() {
               <Card className="space-y-3 border-emerald-300 dark:border-[#44E6B3]/30">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#087E59] dark:text-[#44E6B3]">
-                    Local Demo Accounts (Synthetic)
+                    Demo Accounts (Synthetic Showcase)
                   </p>
-                  <Badge tone="amber">Dev Only</Badge>
+                  <Badge tone="amber">Demo Mode</Badge>
                 </div>
                 <p className="text-xs text-[#64748B] dark:text-[#A4B7CE]">
                   Click any persona below to populate sign-in credentials:

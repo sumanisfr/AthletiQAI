@@ -16,8 +16,8 @@ async function startServer() {
   await runMigrations();
   initJobQueue();
 
-  // In zero-dependency in-memory dev mode, automatically seed synthetic demo data once
-  if (env.useInMemoryDb && env.allowDemoSeed) {
+  // Seed synthetic demo data when explicitly enabled via ALLOW_DEMO_SEED=true
+  if (env.allowDemoSeed) {
     await seedDatabase({ silent: false });
   }
 

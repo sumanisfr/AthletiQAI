@@ -143,8 +143,8 @@ router.get("/connections", requireAuth, async (req: Request, res: Response, next
     const connections = await ConnectionModel.find({
       participants: req.user!.userId,
     })
-      .populate("requesterId", "fullName role email")
-      .populate("recipientId", "fullName role email")
+      .populate("requesterId", "fullName role")
+      .populate("recipientId", "fullName role")
       .sort({ updatedAt: -1 })
       .lean();
     res.json(okResponse({ connections }));

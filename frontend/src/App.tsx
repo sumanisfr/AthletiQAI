@@ -261,7 +261,7 @@ export function AppRoutes() {
         <Route
           path="/discovery"
           element={
-            <ProtectedRoute allowedRoles={["coach", "scout", "organization", "admin"]}>
+            <ProtectedRoute allowedRoles={["coach", "scout", "organization"]}>
               <DiscoveryPage />
             </ProtectedRoute>
           }
@@ -269,7 +269,7 @@ export function AppRoutes() {
         <Route
           path="/discovery/emerging"
           element={
-            <ProtectedRoute allowedRoles={["coach", "scout", "organization", "admin"]}>
+            <ProtectedRoute allowedRoles={["coach", "scout", "organization"]}>
               <EmergingTalentPage />
             </ProtectedRoute>
           }
@@ -277,7 +277,7 @@ export function AppRoutes() {
         <Route
           path="/compare"
           element={
-            <ProtectedRoute allowedRoles={["coach", "scout", "organization", "admin"]}>
+            <ProtectedRoute allowedRoles={["coach", "scout", "organization"]}>
               <CompareAndShortlistsPage />
             </ProtectedRoute>
           }
@@ -287,7 +287,7 @@ export function AppRoutes() {
         <Route
           path="/reports"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRoles={["athlete", "scout", "organization", "admin"]}>
               <ReportsPage />
             </ProtectedRoute>
           }
@@ -295,7 +295,7 @@ export function AppRoutes() {
         <Route
           path="/reports/:id"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRoles={["athlete", "scout", "organization", "admin"]}>
               <ReportsPage />
             </ProtectedRoute>
           }
@@ -303,7 +303,7 @@ export function AppRoutes() {
         <Route
           path="/opportunities"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRoles={["athlete", "coach", "organization", "admin"]}>
               <OpportunitiesPage />
             </ProtectedRoute>
           }

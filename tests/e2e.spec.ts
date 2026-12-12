@@ -131,6 +131,10 @@ test.describe("AthletiQ AI Visual Blueprint E2E Verification", () => {
     });
     await expect(page.getByText("DB: Connected")).toBeVisible({ timeout: 10000 });
     await expect(page.getByText("AI Service: Healthy")).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText(/Sport schemas & scoring configuration/i)).toBeVisible({
+      timeout: 10000,
+    });
+    await expect(page.getByRole("link", { name: "Shortlists" })).toHaveCount(0);
     await expect(page.getByText(/Audit events/i)).toBeVisible();
     await page.screenshot({
       path: `test-results/blueprint-admin-${testInfo.project.name}.png`,

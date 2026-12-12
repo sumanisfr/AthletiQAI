@@ -3,9 +3,8 @@ import { z } from "zod";
 import { optionalAuth, requireAuth, requireRole } from "../middleware/auth.js";
 import {
   AthleteProfileModel,
-  OrganizationModel,
-  ProfessionalProfileModel,
 } from "../models/Profiles.js";
+import { ScoutingNoteModel } from "../models/DiscoveryAndNetworking.js";
 import {
   AchievementModel,
   AiEvaluationModel,
@@ -13,6 +12,10 @@ import {
 } from "../models/Performance.js";
 import { ConsentRecordModel } from "../models/User.js";
 import { generateAthleteProfilePdfBuffer } from "../services/pdfService.js";
+import {
+  assertCanViewAthleteProfile,
+  redactAthleteFields,
+} from "../utils/accessControl.js";
 import { AppError, ErrorCodes, okResponse } from "../utils/errors.js";
 
 const router = Router();
@@ -74,63 +77,6 @@ function computeCompletionPct(p: {
   return Math.min(100, score);
 }
 
-async function assertProfileViewAccess(
-  profile: { userId: { toString(): string }; visibility: string },
-  req: Request
-): Promise<boolean> {
-  const viewer = req.user;
-  const isOwner = viewer?.userId === profile.userId.toString();
-  const isAdmin = viewer?.role === "admin";
-  if (isOwner || isAdmin) return true;
-
-  if (profile.visibility === "private") {
-    throw new AppError(403, ErrorCodes.FORBIDDEN, "This athlete profile is private");
-  }
-  if (profile.visibility === "professionals_only") {
-    if (!viewer || !["coach", "scout", "organization"].includes(viewer.role)) {
-      throw new AppError(
-        403,
-        ErrorCodes.FORBIDDEN,
-        "Only authorized sports professionals may view this profile"
-      );
-    }
-    if (viewer.role === "coach" || viewer.role === "scout") {
-      const prof = await ProfessionalProfileModel.findOne({ userId: viewer.userId }).lean();
-      if (!prof || prof.verificationStatus !== "approved") {
-        throw new AppError(
-          403,
-          ErrorCodes.FORBIDDEN,
-          "Your professional account must be verified before viewing restricted athlete profiles"
-        );
-      }
-    } else if (viewer.role === "organization") {
-      const org = await OrganizationModel.findOne({ ownerUserId: viewer.userId }).lean();
-      if (!org || org.verificationStatus !== "approved") {
-        throw new AppError(
-          403,
-          ErrorCodes.FORBIDDEN,
-          "Your organization must be verified before viewing restricted athlete profiles"
-        );
-      }
-    }
-  }
-  return false;
-}
-
-function redactPublicFields(
-  profile: Record<string, unknown>,
-  isOwnerOrAdmin: boolean
-): Record<string, unknown> {
-  if (isOwnerOrAdmin) return profile;
-  const copy = { ...profile };
-  const hidden = new Set((profile.hiddenFields as string[]) ?? []);
-  if (hidden.has("institution")) copy.institution = undefined;
-  if (hidden.has("physicalMetrics")) copy.physicalMetrics = undefined;
-  if (hidden.has("district")) copy.district = undefined;
-  if (hidden.has("city")) copy.city = undefined;
-  return copy;
-}
-
 router.get(
   "/me",
   requireAuth,
@@ -141,7 +87,7 @@ router.get(
       if (!profile) {
         throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
       }
-      const [records, achievements, evaluations] = await Promise.all([
+      const [records, achievements, evaluations, coachFeedback] = await Promise.all([
         PerformanceRecordModel.find({
           athleteId: profile._id,
           recordStatus: { $ne: "archived" },
@@ -151,9 +97,14 @@ router.get(
           .lean(),
         AchievementModel.find({ athleteId: profile._id }).sort({ achievedAt: -1 }).lean(),
         AiEvaluationModel.find({ athleteId: profile._id }).sort({ evaluatedAt: -1 }).limit(10).lean(),
+        ScoutingNoteModel.find({ athleteId: profile._id, isPrivate: false })
+          .populate("authorUserId", "fullName role")
+          .sort({ createdAt: -1 })
+          .limit(20)
+          .lean(),
       ]);
 
-      res.json(okResponse({ profile, records, achievements, evaluations }));
+      res.json(okResponse({ profile, records, achievements, evaluations, coachFeedback }));
     } catch (err) {
       next(err);
     }
@@ -264,7 +215,7 @@ router.get("/", optionalAuth, async (req: Request, res: Response, next: NextFunc
     const [items, total] = await Promise.all([
       AthleteProfileModel.find(filter)
         .select(
-          "fullName ageGroup state city sports primarySport rolesBySport competitionLevel availabilityForTrials latestScores isSyntheticDemo"
+          "fullName ageGroup state city sports primarySport rolesBySport competitionLevel availabilityForTrials latestScores isSyntheticDemo hiddenFields"
         )
         .sort({ "latestScores.talentDiscoveryScore": -1, _id: 1 })
         .skip((page - 1) * limit)
@@ -273,8 +224,11 @@ router.get("/", optionalAuth, async (req: Request, res: Response, next: NextFunc
       AthleteProfileModel.countDocuments(filter),
     ]);
 
+    const redacted = items.map((p) =>
+      redactAthleteFields(p as unknown as Record<string, unknown>, false)
+    );
     res.json(
-      okResponse(items, {
+      okResponse(redacted, {
         page,
         limit,
         total,
@@ -291,22 +245,28 @@ router.get("/:id", optionalAuth, async (req: Request, res: Response, next: NextF
     const profile = await AthleteProfileModel.findById(req.params.id).lean();
     if (!profile) throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
 
-    const isOwnerOrAdmin = await assertProfileViewAccess(profile, req);
-    const [achievements, recentRecords, latestEvaluations] = await Promise.all([
+    const isOwnerOrAdmin = await assertCanViewAthleteProfile(profile, req);
+    const [achievements, recentRecords, latestEvaluations, coachFeedback] = await Promise.all([
       AchievementModel.find({ athleteId: profile._id }).sort({ achievedAt: -1 }).lean(),
       PerformanceRecordModel.find({ athleteId: profile._id, recordStatus: "active" })
         .sort({ performedAt: -1 })
         .limit(15)
         .lean(),
       AiEvaluationModel.find({ athleteId: profile._id }).sort({ evaluatedAt: -1 }).limit(5).lean(),
+      ScoutingNoteModel.find({ athleteId: profile._id, isPrivate: false })
+        .populate("authorUserId", "fullName role")
+        .sort({ createdAt: -1 })
+        .limit(15)
+        .lean(),
     ]);
 
     res.json(
       okResponse({
-        profile: redactPublicFields(profile as unknown as Record<string, unknown>, isOwnerOrAdmin),
+        profile: redactAthleteFields(profile as unknown as Record<string, unknown>, isOwnerOrAdmin),
         achievements,
         recentRecords,
         latestEvaluations,
+        coachFeedback,
       })
     );
   } catch (err) {
@@ -318,7 +278,7 @@ router.get("/:id/pdf", optionalAuth, async (req: Request, res: Response, next: N
   try {
     const profile = await AthleteProfileModel.findById(req.params.id).lean();
     if (!profile) throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
-    const isOwnerOrAdmin = await assertProfileViewAccess(profile, req);
+    const isOwnerOrAdmin = await assertCanViewAthleteProfile(profile, req);
 
     const [records, achievements] = await Promise.all([
       PerformanceRecordModel.find({ athleteId: profile._id, recordStatus: "active" })
@@ -328,7 +288,7 @@ router.get("/:id/pdf", optionalAuth, async (req: Request, res: Response, next: N
       AchievementModel.find({ athleteId: profile._id }).sort({ achievedAt: -1 }).lean(),
     ]);
 
-    const cleanProfile = redactPublicFields(
+    const cleanProfile = redactAthleteFields(
       profile as unknown as Record<string, unknown>,
       isOwnerOrAdmin
     );
@@ -356,7 +316,7 @@ router.get(
     try {
       const profile = await AthleteProfileModel.findById(req.params.id).lean();
       if (!profile) throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
-      await assertProfileViewAccess(profile, req);
+      await assertCanViewAthleteProfile(profile, req);
 
       const records = await PerformanceRecordModel.find({
         athleteId: profile._id,
@@ -378,7 +338,7 @@ router.get(
     try {
       const profile = await AthleteProfileModel.findById(req.params.id).lean();
       if (!profile) throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
-      await assertProfileViewAccess(profile, req);
+      await assertCanViewAthleteProfile(profile, req);
 
       const evaluations = await AiEvaluationModel.find({ athleteId: profile._id })
         .sort({ evaluatedAt: -1 })

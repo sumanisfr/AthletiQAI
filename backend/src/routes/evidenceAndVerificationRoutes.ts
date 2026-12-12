@@ -22,6 +22,10 @@ import {
   savePrivateObject,
   validateMagicBytes,
 } from "../services/storageService.js";
+import {
+  assertApprovedProfessionalOrAdmin,
+  assertCanViewAthleteProfile,
+} from "../utils/accessControl.js";
 import { AppError, ErrorCodes, okResponse } from "../utils/errors.js";
 
 const router = Router();
@@ -99,10 +103,26 @@ router.post(
 
 router.get("/evidence", requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const filter =
-      req.user!.role === "athlete" ? { userId: req.user!.userId } : { sharingEnabled: true };
-    const docs = await EvidenceDocumentModel.find(filter).sort({ createdAt: -1 }).limit(50).lean();
-    res.json(okResponse({ documents: docs }));
+    if (req.user!.role === "athlete") {
+      const docs = await EvidenceDocumentModel.find({ userId: req.user!.userId })
+        .sort({ createdAt: -1 })
+        .limit(50)
+        .lean();
+      res.json(okResponse({ documents: docs }));
+      return;
+    }
+
+    await assertApprovedProfessionalOrAdmin(req);
+    const docs = await EvidenceDocumentModel.find({ sharingEnabled: true })
+      .populate("athleteId", "visibility fullName")
+      .sort({ createdAt: -1 })
+      .limit(50)
+      .lean();
+    const visibleDocs = docs.filter((d) => {
+      const ath = d.athleteId as unknown as { visibility?: string } | null;
+      return req.user!.role === "admin" || (ath && ath.visibility !== "private");
+    });
+    res.json(okResponse({ documents: visibleDocs }));
   } catch (err) {
     next(err);
   }
@@ -115,10 +135,13 @@ router.get("/evidence/:id", requireAuth, async (req: Request, res: Response, nex
 
     const isOwner = doc.userId.toString() === req.user!.userId;
     const isAdmin = req.user!.role === "admin";
-    const isProfessional = ["coach", "scout", "organization"].includes(req.user!.role);
-
-    if (!isOwner && !isAdmin && (!isProfessional || !doc.sharingEnabled)) {
-      throw new AppError(403, ErrorCodes.FORBIDDEN, "Not authorized to access this document");
+    if (!isOwner && !isAdmin) {
+      if (!doc.sharingEnabled) {
+        throw new AppError(403, ErrorCodes.FORBIDDEN, "Document sharing has been revoked");
+      }
+      const athlete = await AthleteProfileModel.findById(doc.athleteId).lean();
+      if (!athlete) throw new AppError(404, ErrorCodes.NOT_FOUND, "Athlete profile not found");
+      await assertCanViewAthleteProfile(athlete, req);
     }
 
     const signedUrl = await getSignedDownloadUrl(doc.storageKey, 300);
@@ -227,13 +250,19 @@ router.get("/verifications", requireAuth, async (req: Request, res: Response, ne
 
     if (req.user!.role === "athlete") {
       filter.athleteUserId = req.user!.userId;
-    } else if (req.user!.role === "coach" || req.user!.role === "scout") {
+    } else if (req.user!.role === "scout") {
+      throw new AppError(
+        403,
+        ErrorCodes.FORBIDDEN,
+        "Scouts do not hold evidence verification privileges"
+      );
+    } else if (req.user!.role === "coach") {
       const prof = await ProfessionalProfileModel.findOne({ userId: req.user!.userId }).lean();
       if (!prof || prof.verificationStatus !== "approved" || !prof.canVerifyEvidence) {
         throw new AppError(
           403,
           ErrorCodes.FORBIDDEN,
-          "Only admin-approved professionals with verification privileges may inspect the verification queue"
+          "Only admin-approved coaches with verification privileges may inspect the verification queue"
         );
       }
     } else if (req.user!.role === "organization") {

@@ -1,11 +1,7 @@
 import { Router, type Request, type Response, type NextFunction } from "express";
 import { z } from "zod";
 import { requireAuth, requireRole } from "../middleware/auth.js";
-import {
-  AthleteProfileModel,
-  OrganizationModel,
-  ProfessionalProfileModel,
-} from "../models/Profiles.js";
+import { AthleteProfileModel } from "../models/Profiles.js";
 import { AiEvaluationModel, PerformanceRecordModel } from "../models/Performance.js";
 import {
   SavedSearchModel,
@@ -13,35 +9,14 @@ import {
   ShortlistItemModel,
   ShortlistModel,
 } from "../models/DiscoveryAndNetworking.js";
+import {
+  assertApprovedProfessionalOrAdmin,
+  escapeRegex,
+  redactAthleteFields,
+} from "../utils/accessControl.js";
 import { AppError, ErrorCodes, okResponse } from "../utils/errors.js";
 
 const router = Router();
-
-async function ensureDiscoveryAccess(req: Request): Promise<void> {
-  const role = req.user!.role;
-  if (role === "admin") return;
-  if (role === "coach" || role === "scout") {
-    const prof = await ProfessionalProfileModel.findOne({ userId: req.user!.userId }).lean();
-    if (!prof || prof.verificationStatus !== "approved") {
-      throw new AppError(
-        403,
-        ErrorCodes.FORBIDDEN,
-        "Professional verification is pending approval before full talent discovery access is granted"
-      );
-    }
-    return;
-  }
-  if (role === "organization") {
-    const org = await OrganizationModel.findOne({ ownerUserId: req.user!.userId }).lean();
-    if (!org || org.verificationStatus !== "approved") {
-      throw new AppError(
-        403,
-        ErrorCodes.FORBIDDEN,
-        "Organization verification is pending approval before talent discovery access is granted"
-      );
-    }
-  }
-}
 
 router.get(
   "/athletes",
@@ -49,7 +24,7 @@ router.get(
   requireRole("coach", "scout", "organization", "admin"),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      await ensureDiscoveryAccess(req);
+      await assertApprovedProfessionalOrAdmin(req);
 
       const page = Math.max(1, Number(req.query.page ?? 1));
       const limit = Math.min(50, Math.max(1, Number(req.query.limit ?? 12)));
@@ -88,9 +63,9 @@ router.get(
       if (sport) filter.sports = sport;
       if (position && sport) filter[`rolesBySport.${sport}`] = position;
       if (ageGroup) filter.ageGroup = ageGroup;
-      if (state) filter.state = new RegExp(state, "i");
-      if (district) filter.district = new RegExp(district, "i");
-      if (city) filter.city = new RegExp(city, "i");
+      if (state) filter.state = new RegExp(escapeRegex(state), "i");
+      if (district) filter.district = new RegExp(escapeRegex(district), "i");
+      if (city) filter.city = new RegExp(escapeRegex(city), "i");
       if (competitionLevel) filter.competitionLevel = competitionLevel;
       if (confidence) filter["latestScores.confidenceLevel"] = confidence;
       if (emergingCategory) filter["latestScores.emergingCategory"] = emergingCategory;
@@ -113,12 +88,13 @@ router.get(
         filter.availabilityForTrials = availability;
       }
       if (search) {
+        const safeRegex = new RegExp(escapeRegex(search), "i");
         filter.$or = [
-          { fullName: new RegExp(search, "i") },
-          { city: new RegExp(search, "i") },
-          { district: new RegExp(search, "i") },
-          { state: new RegExp(search, "i") },
-          { institution: new RegExp(search, "i") },
+          { fullName: safeRegex },
+          { city: safeRegex },
+          { district: safeRegex },
+          { state: safeRegex },
+          { institution: safeRegex },
         ];
       }
 
@@ -133,7 +109,6 @@ router.get(
 
       const [athletes, total] = await Promise.all([
         AthleteProfileModel.find(filter)
-          .select("-hiddenFields")
           .sort(sortObj)
           .skip((page - 1) * limit)
           .limit(limit)
@@ -141,8 +116,12 @@ router.get(
         AthleteProfileModel.countDocuments(filter),
       ]);
 
+      const redacted = athletes.map((a) =>
+        redactAthleteFields(a as unknown as Record<string, unknown>, req.user!.role === "admin")
+      );
+
       res.json(
-        okResponse(athletes, {
+        okResponse(redacted, {
           page,
           limit,
           total,
@@ -161,7 +140,7 @@ router.get(
   requireRole("coach", "scout", "organization", "admin"),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      await ensureDiscoveryAccess(req);
+      await assertApprovedProfessionalOrAdmin(req);
       const sport = typeof req.query.sport === "string" ? req.query.sport : undefined;
       const filter: Record<string, unknown> = {
         visibility: { $in: ["public_summary", "professionals_only"] },
@@ -195,7 +174,10 @@ router.get(
       const feed = athletes.map((a) => {
         const ev = evalByAthlete.get(a._id.toString());
         return {
-          athlete: a,
+          athlete: redactAthleteFields(
+            a as unknown as Record<string, unknown>,
+            req.user!.role === "admin"
+          ),
           emergingClassification: ev?.emergingClassification ?? {
             category: a.latestScores?.emergingCategory,
             reasons: ["Identified via positive performance and improvement scores."],
@@ -217,7 +199,7 @@ router.post(
   requireRole("coach", "scout", "organization", "admin"),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      await ensureDiscoveryAccess(req);
+      await assertApprovedProfessionalOrAdmin(req);
       const { athleteIds, sport, position } = z
         .object({
           athleteIds: z.array(z.string()).min(2).max(4),
@@ -263,7 +245,10 @@ router.post(
             recordStatus: "active",
           });
           return {
-            athlete: p,
+            athlete: redactAthleteFields(
+              p as unknown as Record<string, unknown>,
+              req.user!.role === "admin"
+            ),
             evaluation: evalDoc,
             comparableRecordCount: recordCount,
             available: Boolean(evalDoc),
@@ -435,14 +420,20 @@ router.post(
   requireRole("coach", "scout", "organization"),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
+      await assertApprovedProfessionalOrAdmin(req);
       const body = z
-        .object({ athleteId: z.string(), content: z.string().min(2).max(3000) })
+        .object({
+          athleteId: z.string(),
+          content: z.string().min(2).max(3000),
+          isPrivate: z.boolean().default(true),
+        })
         .parse(req.body);
+      const isPrivate = req.user!.role === "coach" ? body.isPrivate : true;
       const note = await ScoutingNoteModel.create({
         authorUserId: req.user!.userId,
         athleteId: body.athleteId,
         content: body.content,
-        isPrivate: true,
+        isPrivate,
       });
       res.status(201).json(okResponse({ note }));
     } catch (err) {
@@ -457,11 +448,12 @@ router.get(
   requireRole("coach", "scout", "organization"),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      // Strictly private to authoring user
+      await assertApprovedProfessionalOrAdmin(req);
       const notes = await ScoutingNoteModel.find({
-        authorUserId: req.user!.userId,
         athleteId: req.params.athleteId,
+        $or: [{ authorUserId: req.user!.userId }, { isPrivate: false }],
       })
+        .populate("authorUserId", "fullName role")
         .sort({ createdAt: -1 })
         .lean();
       res.json(okResponse({ notes }));

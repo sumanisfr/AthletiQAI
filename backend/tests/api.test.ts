@@ -309,4 +309,70 @@ describe("AthletiQ AI Backend API Integration & Security Suite", () => {
     expect(msgRes.status).toBe(201);
     expect(athleteUserId).toBeTruthy();
   });
+
+  it("enforces strict role isolation, ReDoS protection, privacy redaction, and coach feedback", async () => {
+    // Scout cannot inspect verification queue
+    const scoutVer = await request(app)
+      .get("/api/v1/verifications")
+      .set("Authorization", `Bearer ${scoutToken}`);
+    expect(scoutVer.status).toBe(403);
+
+    // Pending coach blocked from global evidence & videos lists
+    const pendEv = await request(app)
+      .get("/api/v1/evidence")
+      .set("Authorization", `Bearer ${pendingCoachToken}`);
+    expect(pendEv.status).toBe(403);
+
+    const pendVid = await request(app)
+      .get("/api/v1/videos")
+      .set("Authorization", `Bearer ${pendingCoachToken}`);
+    expect(pendVid.status).toBe(403);
+
+    // Discovery safely escapes invalid regex metacharacters without 500/ReDoS
+    const regexTest = await request(app)
+      .get("/api/v1/discovery/athletes?q=[(((")
+      .set("Authorization", `Bearer ${scoutToken}`);
+    expect(regexTest.status).toBe(200);
+
+    // Connections never leak participant private email addresses
+    const conns = await request(app)
+      .get("/api/v1/connections")
+      .set("Authorization", `Bearer ${athleteToken}`);
+    expect(conns.status).toBe(200);
+    if (conns.body.data.connections.length > 0) {
+      expect(conns.body.data.connections[0].requesterId?.email).toBeUndefined();
+      expect(conns.body.data.connections[0].recipientId?.email).toBeUndefined();
+    }
+
+    // Coach shared feedback visible on athlete profile; scout private note remains hidden
+    await request(app)
+      .post("/api/v1/scouting-notes")
+      .set("Authorization", `Bearer ${coachToken}`)
+      .send({ athleteId: athleteProfileId, content: "Strong block clearance mechanics.", isPrivate: false });
+
+    await request(app)
+      .post("/api/v1/scouting-notes")
+      .set("Authorization", `Bearer ${scoutToken}`)
+      .send({ athleteId: athleteProfileId, content: "Private scout internal ranking.", isPrivate: true });
+
+    const athMe = await request(app)
+      .get("/api/v1/athletes/me")
+      .set("Authorization", `Bearer ${athleteToken}`);
+    expect(athMe.status).toBe(200);
+    const fbTexts = (athMe.body.data.coachFeedback as Array<{ content: string }>).map((f) => f.content);
+    expect(fbTexts).toContain("Strong block clearance mechanics.");
+    expect(fbTexts).not.toContain("Private scout internal ranking.");
+
+    // Admin configuration endpoint accessible to admin and forbidden for coach
+    const coachCfg = await request(app)
+      .get("/api/v1/admin/config")
+      .set("Authorization", `Bearer ${coachToken}`);
+    expect(coachCfg.status).toBe(403);
+
+    const adminCfg = await request(app)
+      .get("/api/v1/admin/config")
+      .set("Authorization", `Bearer ${adminToken}`);
+    expect(adminCfg.status).toBe(200);
+    expect(adminCfg.body.data.sports.length).toBeGreaterThanOrEqual(4);
+  });
 });

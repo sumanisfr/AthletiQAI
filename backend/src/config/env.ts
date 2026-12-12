@@ -44,10 +44,8 @@ export const env = {
     process.env.AI_SERVICE_SHARED_SECRET ?? "replace-with-internal-ai-service-secret",
   aiRequestTimeoutMs: Number(process.env.AI_REQUEST_TIMEOUT_MS ?? 15000),
 
-  enableDemoAccounts:
-    process.env.NODE_ENV !== "production" && process.env.ENABLE_DEMO_ACCOUNTS === "true",
-  allowDemoSeed:
-    process.env.NODE_ENV !== "production" && process.env.ALLOW_DEMO_SEED === "true",
+  enableDemoAccounts: process.env.ENABLE_DEMO_ACCOUNTS === "true",
+  allowDemoSeed: process.env.ALLOW_DEMO_SEED === "true",
   demoSeedPassword: process.env.DEMO_SEED_PASSWORD ?? "DemoPass@2026!",
 
   maxUploadSizeMb: Number(process.env.MAX_UPLOAD_SIZE_MB ?? 50),

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, CheckCircle2, FileText, ShieldCheck, Sparkles } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -28,6 +29,8 @@ import type { AiEvaluation } from "@/types";
 export function EvaluationDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const [reportError, setReportError] = useState("");
+  const [generating, setGenerating] = useState(false);
 
   const meQuery = useQuery({
     queryKey: ["athlete-me"],
@@ -93,17 +96,26 @@ export function EvaluationDetailPage() {
   const eqTermCons = eqReady ? (cons * 0.2).toFixed(1) : "—";
 
   const handleGenerateReport = async () => {
-    const res = await api.post("/reports", {
-      evaluationId: evalDoc._id,
-      athleteId: evalDoc.athleteId,
-    });
-    const reportId = res.data?.data?.report?._id;
-    navigate(reportId ? `/reports/${reportId}` : "/reports");
+    setReportError("");
+    setGenerating(true);
+    try {
+      const res = await api.post("/reports", {
+        evaluationId: evalDoc._id,
+        athleteId: evalDoc.athleteId,
+      });
+      const reportId = res.data?.data?.report?._id;
+      navigate(reportId ? `/reports/${reportId}` : "/reports");
+    } catch (err) {
+      setReportError(extractApiError(err));
+    } finally {
+      setGenerating(false);
+    }
   };
 
   return (
     <DashboardLayout>
       <PageTransition className="space-y-6">
+        {reportError && <AlertBanner type="error" message={reportError} />}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -126,8 +138,9 @@ export function EvaluationDetailPage() {
             <Link to="/performance">
               <Button variant="outline">Back to history</Button>
             </Link>
-            <Button onClick={handleGenerateReport}>
-              <FileText className="h-4 w-4" /> Generate report
+            <Button onClick={handleGenerateReport} disabled={generating}>
+              <FileText className="h-4 w-4" />{" "}
+              {generating ? "Generating..." : "Generate report"}
             </Button>
           </div>
         </div>
