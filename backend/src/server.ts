@@ -8,10 +8,12 @@ import { verifyAccessToken } from "./middleware/auth.js";
 import { ConversationModel } from "./models/DiscoveryAndNetworking.js";
 import { setSocketIO } from "./services/auditService.js";
 import { closeJobQueue, initJobQueue } from "./services/jobQueueService.js";
+import { runMigrations } from "./scripts/migrate.js";
 import { seedDatabase } from "./scripts/seed.js";
 
 async function startServer() {
   await connectDatabase();
+  await runMigrations();
   initJobQueue();
 
   // In zero-dependency in-memory dev mode, automatically seed synthetic demo data once

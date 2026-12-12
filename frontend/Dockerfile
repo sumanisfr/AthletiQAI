@@ -8,7 +8,10 @@ COPY frontend ./frontend
 RUN npm --prefix frontend run build
 
 FROM nginx:1.27-alpine
-COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
+RUN mkdir -p /etc/nginx/templates
+COPY frontend/nginx.conf /etc/nginx/templates/default.conf.template
+COPY frontend/nginx-entrypoint.sh /nginx-entrypoint.sh
+RUN chmod +x /nginx-entrypoint.sh
 COPY --from=builder /app/frontend/dist /usr/share/nginx/html
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["/bin/sh", "/nginx-entrypoint.sh"]

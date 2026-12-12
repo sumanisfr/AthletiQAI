@@ -12,7 +12,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   appName: process.env.APP_NAME ?? "AthletiQ AI",
   appUrl: process.env.APP_URL ?? "http://localhost:5173",
-  apiPort: Number(process.env.API_PORT ?? 4000),
+  apiPort: Number(process.env.PORT ?? process.env.API_PORT ?? 4000),
   corsOrigin: process.env.CORS_ORIGIN ?? "http://localhost:5173",
 
   useInMemoryDb: process.env.USE_IN_MEMORY_DB === "true",
