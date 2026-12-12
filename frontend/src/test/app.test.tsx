@@ -17,22 +17,6 @@ vi.mock("@/services/api", () => ({
       if (url === "/auth/demo-accounts") {
         return { data: { data: { enabled: false, accounts: [] } } };
       }
-      if (url === "/evaluations/ml/model-card") {
-        return {
-          data: {
-            data: {
-              modelCard: {
-                selectedModel: "Ridge Regression",
-                modelVersion: "1.0.0",
-                datasetDetails: { totalRows: 120, uniqueAthletes: 48, note: "Synthetic" },
-                testMetrics: { testMAE: 2.1, testRMSE: 2.8, testR2: 0.79 },
-                explainabilityMethod: "Exact deterministic baseline",
-                limitations: ["Synthetic dataset only"],
-              },
-            },
-          },
-        };
-      }
       return { data: { data: {} } };
     }),
     post: vi.fn(async () => ({ data: { data: {} } })),
@@ -69,10 +53,10 @@ describe("AthletiQ AI Frontend Suite", () => {
     expect(screen.getByText(/Start with your game\./i)).toBeInTheDocument();
   });
 
-  it("renders Methodology & Model Card without unverified accuracy claims", async () => {
+  it("renders Scoring Methodology transparently without unverified accuracy claims", async () => {
     renderWithProviders(<MethodologyPage />);
-    expect(await screen.findByText(/AthletiQ AI Methodology & Model Card/i)).toBeInTheDocument();
-    expect(screen.getByText(/Unavailable \(human review required\)/i)).toBeInTheDocument();
+    expect(await screen.findByText(/AthletiQ AI Scoring Methodology/i)).toBeInTheDocument();
+    expect(screen.getByText(/Deterministic Multi-Sport Scoring Formulas/i)).toBeInTheDocument();
     expect(screen.queryByText(/92%/)).not.toBeInTheDocument();
   });
 });

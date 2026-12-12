@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -16,20 +15,14 @@ import { useAuth } from "@/hooks/useAuth";
 import { api, extractApiError } from "@/services/api";
 
 export function MethodologyPage() {
-  const cardQuery = useQuery({
-    queryKey: ["ml-model-card"],
-    queryFn: async () => (await api.get("/evaluations/ml/model-card")).data.data.modelCard,
-    retry: false,
-  });
-
   return (
     <div className="min-h-screen bg-[#EAF0F6] px-4 py-10 text-[#15283B] dark:bg-[#0B1322] dark:text-[#EAF1FA] sm:px-6">
-      <PageTransition className="mx-auto max-w-5xl space-y-6">
+      <PageTransition className="mx-auto max-w-4xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <Badge tone="emerald">Academic Demonstration & Model Transparency</Badge>
+            <Badge tone="emerald">Scoring Transparency</Badge>
             <h1 className="mt-2 font-display text-3xl font-bold">
-              AthletiQ AI Methodology & Model Card
+              AthletiQ AI Scoring Methodology
             </h1>
             <p className="mt-1 text-sm text-[#64748B] dark:text-[#A4B7CE]">
               Indira Gandhi Institute of Technology, Sarang • Department of CSEA • Group G4 • Guide:
@@ -43,7 +36,7 @@ export function MethodologyPage() {
 
         <Card className="space-y-3 text-sm leading-relaxed">
           <h2 className="font-display text-lg font-bold">
-            1. Deterministic Multi-Sport Scoring Baseline
+            Deterministic Multi-Sport Scoring Formulas
           </h2>
           <p>
             <strong>Normalization:</strong> Higher-is-better metrics use{" "}
@@ -65,56 +58,10 @@ export function MethodologyPage() {
             <code>50% Performance + 30% Improvement + 20% Consistency</code>, calculated only when
             all three components are available.
           </p>
-        </Card>
-
-        <Card className="space-y-3 text-sm">
-          <h2 className="font-display text-lg font-bold">
-            2. Model Information & Honest Disclosure
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]">
-              <p className="text-[#64748B] dark:text-[#A4B7CE]">Primary scoring method</p>
-              <p className="mt-1 font-bold">Deterministic rule-weighted baseline</p>
-            </div>
-            <div className="rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]">
-              <p className="text-[#64748B] dark:text-[#A4B7CE]">Real-world accuracy claim</p>
-              <p className="mt-1 font-bold text-amber-600 dark:text-amber-300">
-                Unavailable (human review required)
-              </p>
-            </div>
-          </div>
-
-          {cardQuery.isError ? (
-            <AlertBanner
-              type="info"
-              message="Python AI microservice is currently offline; deterministic baseline rules remain documented above."
-            />
-          ) : cardQuery.data ? (
-            <div className="space-y-2 pt-2">
-              <p>
-                <strong>Selected Model:</strong> {cardQuery.data.selectedModel} (v
-                {cardQuery.data.modelVersion})
-              </p>
-              <p>
-                <strong>Dataset:</strong> {cardQuery.data.datasetDetails?.totalRows} synthetic
-                observations across {cardQuery.data.datasetDetails?.uniqueAthletes} grouped athletes
-                ({cardQuery.data.datasetDetails?.note})
-              </p>
-              <p>
-                <strong>Synthetic Validation Metrics:</strong> MAE{" "}
-                {cardQuery.data.testMetrics?.testMAE} • RMSE {cardQuery.data.testMetrics?.testRMSE} •
-                R² {cardQuery.data.testMetrics?.testR2}
-              </p>
-              <p>
-                <strong>Explainability:</strong> {cardQuery.data.explainabilityMethod}
-              </p>
-              <ul className="list-disc pl-5 text-xs text-[#64748B] dark:text-[#A4B7CE]">
-                {(cardQuery.data.limitations as string[] | undefined)?.map((l, i) => (
-                  <li key={i}>{l}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          <p className="pt-1 text-xs text-[#64748B] dark:text-[#A4B7CE]">
+            AI scores serve strictly as transparent decision-support indicators and never replace
+            human coaches or selection panels.
+          </p>
         </Card>
       </PageTransition>
     </div>
@@ -171,119 +118,86 @@ export function SettingsPage() {
 
   return (
     <DashboardLayout>
-      <PageTransition className="mx-auto max-w-4xl space-y-6">
+      <PageTransition className="mx-auto max-w-2xl space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold">Settings & model transparency</h1>
+          <h1 className="font-display text-2xl font-bold">Account, Security & Privacy Settings</h1>
           <p className="text-sm text-[#64748B] dark:text-[#A4B7CE]">
-            Manage privacy visibility, session credentials, data export, and transparent scoring
-            documentation.
+            Manage profile visibility, session password credentials, and data portability controls.
           </p>
         </div>
 
         {error && <AlertBanner type="error" message={error} />}
         {msg && <AlertBanner type="success" message={msg} />}
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
-            {user?.role === "athlete" && (
-              <Card className="space-y-3">
-                <h2 className="font-display text-base font-bold">Profile visibility</h2>
-                <select
-                  value={visibility}
-                  onChange={(e) => handleVisibilityChange(e.target.value as typeof visibility)}
-                  className={inputClassName}
-                >
-                  <option value="professionals_only">Verified Professionals Only</option>
-                  <option value="public_summary">Public Summary Directory</option>
-                  <option value="private">Private (Hidden immediately)</option>
-                </select>
-                <p className="text-xs text-[#64748B] dark:text-[#A4B7CE]">
-                  Revoking discovery visibility hides your profile from scout queries immediately.
-                </p>
-              </Card>
-            )}
-
-            <Card>
-              <h2 className="mb-3 font-display text-base font-bold">Account controls — Change password</h2>
-              <form onSubmit={handleChangePassword} className="space-y-3">
-                <input
-                  type="password"
-                  required
-                  placeholder="Current password"
-                  value={currentPassword}
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                  className={inputClassName}
-                />
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  placeholder="New password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  className={inputClassName}
-                />
-                <Button type="submit">Update Password</Button>
-              </form>
-            </Card>
-
-            {user?.role === "athlete" && (
-              <Card className="space-y-3">
-                <h2 className="font-display text-base font-bold">Data portability & export</h2>
-                <p className="text-xs text-[#64748B] dark:text-[#A4B7CE]">
-                  Download your full profile, performance history, evaluations, and consent records
-                  as JSON.
-                </p>
-                <Button variant="outline" onClick={handleExportData}>
-                  <Download className="h-4 w-4" /> Export My Data (JSON)
-                </Button>
-              </Card>
-            )}
-
-            <Card className="space-y-3 border-red-300 dark:border-red-500/40">
-              <h2 className="font-display text-base font-bold text-[#EF4444]">
-                Account deletion request
-              </h2>
+        <div className="space-y-4">
+          {user?.role === "athlete" && (
+            <Card className="space-y-3">
+              <h2 className="font-display text-base font-bold">Profile visibility</h2>
+              <select
+                value={visibility}
+                onChange={(e) => handleVisibilityChange(e.target.value as typeof visibility)}
+                className={inputClassName}
+              >
+                <option value="professionals_only">Verified Professionals Only</option>
+                <option value="public_summary">Public Summary Directory</option>
+                <option value="private">Private (Hidden immediately)</option>
+              </select>
               <p className="text-xs text-[#64748B] dark:text-[#A4B7CE]">
-                Requesting deletion deactivates your profile and revokes active sessions.
+                Revoking discovery visibility hides your profile from scout queries immediately.
               </p>
-              <Button variant="danger" onClick={() => setConfirmDelete(true)}>
-                Request Account Deletion
+            </Card>
+          )}
+
+          <Card>
+            <h2 className="mb-3 font-display text-base font-bold">
+              Account controls — Change password
+            </h2>
+            <form onSubmit={handleChangePassword} className="space-y-3">
+              <input
+                type="password"
+                required
+                placeholder="Current password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                className={inputClassName}
+              />
+              <input
+                type="password"
+                required
+                minLength={8}
+                placeholder="New password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className={inputClassName}
+              />
+              <Button type="submit">Update Password</Button>
+            </form>
+          </Card>
+
+          {user?.role === "athlete" && (
+            <Card className="space-y-3">
+              <h2 className="font-display text-base font-bold">Data portability & export</h2>
+              <p className="text-xs text-[#64748B] dark:text-[#A4B7CE]">
+                Download your full profile, performance history, evaluations, and consent records as
+                JSON.
+              </p>
+              <Button variant="outline" onClick={handleExportData}>
+                <Download className="h-4 w-4" /> Export My Data (JSON)
               </Button>
             </Card>
-          </div>
+          )}
 
-          {/* Blueprint Screen 23 Model Information Side Card */}
-          <div className="space-y-4 lg:col-span-5">
-            <Card className="space-y-3">
-              <h2 className="font-display text-base font-bold">Model information</h2>
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#0B1322]">
-                  <span className="text-[#64748B] dark:text-[#A4B7CE]">Scoring method</span>
-                  <span className="font-semibold">Deterministic baseline</span>
-                </div>
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#0B1322]">
-                  <span className="text-[#64748B] dark:text-[#A4B7CE]">Measured accuracy</span>
-                  <span className="font-semibold text-amber-600 dark:text-amber-300">
-                    Unavailable
-                  </span>
-                </div>
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#0B1322]">
-                  <span className="text-[#64748B] dark:text-[#A4B7CE]">Role scope</span>
-                  <span className="font-semibold capitalize">{user?.role}</span>
-                </div>
-              </div>
-              <p className="text-xs leading-relaxed text-[#64748B] dark:text-[#A4B7CE]">
-                AthletiQ AI is decision-support only. Human coaches and selection committees retain
-                sole judgment on player evaluation and recruitment.
-              </p>
-              <Link to="/methodology" className="block">
-                <Button variant="outline" size="sm" className="w-full">
-                  Open Full Model Card & Formulas
-                </Button>
-              </Link>
-            </Card>
-          </div>
+          <Card className="space-y-3 border-red-300 dark:border-red-500/40">
+            <h2 className="font-display text-base font-bold text-[#EF4444]">
+              Account deletion request
+            </h2>
+            <p className="text-xs text-[#64748B] dark:text-[#A4B7CE]">
+              Requesting deletion deactivates your profile and revokes active sessions.
+            </p>
+            <Button variant="danger" onClick={() => setConfirmDelete(true)}>
+              Request Account Deletion
+            </Button>
+          </Card>
         </div>
 
         <ConfirmDialog

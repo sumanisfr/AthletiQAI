@@ -398,7 +398,7 @@ export function LandingPage() {
           <div className="space-y-1.5 text-xs">
             <p className="font-semibold text-[#15283B] dark:text-[#EAF1FA]">Platform</p>
             <Link to="/methodology" className="block hover:underline">
-              AI Methodology & Model Card
+              AI Scoring Methodology
             </Link>
             <Link to="/sports/cricket" className="block hover:underline">
               Cricket Analytics Schema

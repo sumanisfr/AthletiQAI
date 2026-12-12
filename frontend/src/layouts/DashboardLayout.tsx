@@ -145,12 +145,6 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         roles: ["athlete", "scout", "organization"],
       },
       {
-        to: "/methodology",
-        label: "Model card",
-        icon: Sparkles,
-        roles: ["athlete", "coach", "scout", "organization", "admin"],
-      },
-      {
         to: "/settings",
         label: "Settings",
         icon: Settings,
@@ -185,7 +179,6 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       return [
         { to: overviewTo, label: "Home", icon: Home },
         { to: "/evidence", label: "Verify", icon: Shield },
-        { to: "/methodology", label: "Config", icon: Sparkles },
         { to: "/settings", label: "Settings", icon: Settings },
       ];
     }

@@ -141,7 +141,7 @@ test.describe("AthletiQ AI Visual Blueprint E2E Verification", () => {
     });
 
     await page.goto("/settings");
-    await expect(page.getByText(/Model information/i)).toBeVisible();
-    await expect(page.getByText(/Deterministic baseline/i)).toBeVisible();
+    await expect(page.getByText(/Account controls — Change password/i)).toBeVisible();
+    await expect(page.getByRole("button", { name: /Update Password/i })).toBeVisible();
   });
 });
