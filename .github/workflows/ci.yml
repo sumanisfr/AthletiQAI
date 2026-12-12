@@ -15,7 +15,9 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r ai-service/requirements.txt
-      - run: pytest ai-service/tests -v
+      - name: Run AI service tests
+        working-directory: ai-service
+        run: pytest tests -v
 
   backend-tests-and-build:
     runs-on: ubuntu-latest
