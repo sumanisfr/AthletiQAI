@@ -89,14 +89,11 @@ export function LandingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="min-h-screen bg-[#EAF0F6] text-[#15283B] dark:bg-[#0B1322] dark:text-[#EAF1FA]">
+    <div className="min-h-screen bg-[#EAF0F6] text-[#15283B] dark:bg-[#000000] dark:text-[#EAF1FA]">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#CBD5E1] bg-white/95 backdrop-blur dark:border-[#2C4057] dark:bg-[#0B1322]/95">
+      <header className="sticky top-0 z-40 border-b border-[#CBD5E1] bg-white/95 backdrop-blur dark:border-[#2C4057] dark:bg-[#000000]/95">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5 font-display text-lg font-extrabold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#087E59] text-xs font-extrabold text-white dark:bg-[#44E6B3] dark:text-[#0B1322]">
-              AQ
-            </span>
+          <Link to="/" className="font-display text-lg font-extrabold">
             <span>AthletiQ AI</span>
           </Link>
 
@@ -104,22 +101,22 @@ export function LandingPage() {
             aria-label="Landing navigation"
             className="hidden items-center gap-6 text-sm font-medium text-[#64748B] md:flex dark:text-[#A4B7CE]"
           >
-            <a href="#home" className="hover:text-[#087E59] dark:hover:text-[#44E6B3]">
+            <a href="#home" className="hover:text-[#56735A] dark:hover:text-[#6F9076]">
               Home
             </a>
-            <a href="#sports" className="hover:text-[#087E59] dark:hover:text-[#44E6B3]">
+            <a href="#sports" className="hover:text-[#56735A] dark:hover:text-[#6F9076]">
               Sports
             </a>
-            <a href="#how-it-works" className="hover:text-[#087E59] dark:hover:text-[#44E6B3]">
+            <a href="#how-it-works" className="hover:text-[#56735A] dark:hover:text-[#6F9076]">
               How It Works
             </a>
-            <a href="#features" className="hover:text-[#087E59] dark:hover:text-[#44E6B3]">
+            <a href="#features" className="hover:text-[#56735A] dark:hover:text-[#6F9076]">
               Features
             </a>
-            <a href="#about" className="hover:text-[#087E59] dark:hover:text-[#44E6B3]">
+            <a href="#about" className="hover:text-[#56735A] dark:hover:text-[#6F9076]">
               About
             </a>
-            <Link to="/methodology" className="hover:text-[#087E59] dark:hover:text-[#44E6B3]">
+            <Link to="/methodology" className="hover:text-[#56735A] dark:hover:text-[#6F9076]">
               Methodology
             </Link>
           </nav>
@@ -129,7 +126,7 @@ export function LandingPage() {
               type="button"
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
               onClick={toggleTheme}
-              className="rounded-lg p-2 text-[#64748B] hover:bg-slate-200 dark:text-[#A4B7CE] dark:hover:bg-[#142235]"
+              className="rounded-lg p-2 text-[#64748B] hover:bg-slate-200 dark:text-[#A4B7CE] dark:hover:bg-[#000000]"
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -150,7 +147,7 @@ export function LandingPage() {
         <section id="home" className="border-b border-[#CBD5E1] dark:border-[#2C4057]">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
             <div className="space-y-5 lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#087E59] dark:text-[#44E6B3]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#56735A] dark:text-[#6F9076]">
                 A fairer chance to be seen
               </p>
               <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:leading-[1.08]">
@@ -199,15 +196,15 @@ export function LandingPage() {
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {SPORTS_CARDS.map((sport) => (
                 <Link key={sport.id} to={`/sports/${sport.id}`} className="group">
-                  <Card className="h-full transition-all group-hover:border-[#087E59] dark:group-hover:border-[#44E6B3]">
+                  <Card className="h-full transition-all group-hover:border-[#56735A] dark:group-hover:border-[#6F9076]">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-[#087E59] dark:bg-[#0B1322] dark:text-[#44E6B3]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-[#56735A] dark:bg-[#000000] dark:text-[#6F9076]">
                         <SportIcon sport={sport.id} className="h-5 w-5" />
                       </span>
                       <ArrowRight className="h-4 w-4 text-[#64748B] transition-transform group-hover:translate-x-0.5 dark:text-[#A4B7CE]" />
                     </div>
                     <h3 className="mt-4 font-display text-lg font-bold">{sport.name}</h3>
-                    <p className="mt-1 text-xs font-medium text-[#087E59] dark:text-[#44E6B3]">
+                    <p className="mt-1 text-xs font-medium text-[#56735A] dark:text-[#6F9076]">
                       {sport.roles}
                     </p>
                     <p className="mt-2 hidden text-xs leading-relaxed text-[#64748B] sm:block dark:text-[#A4B7CE]">
@@ -223,9 +220,9 @@ export function LandingPage() {
               {WORKFLOW_STRIP.map((step) => (
                 <div
                   key={step.num}
-                  className="flex items-center gap-3 rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 dark:border-[#2C4057] dark:bg-[#142235]"
+                  className="flex items-center gap-3 rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 dark:border-[#2C4057] dark:bg-[#000000]"
                 >
-                  <span className="text-xs font-extrabold text-[#087E59] dark:text-[#44E6B3]">
+                  <span className="text-xs font-extrabold text-[#56735A] dark:text-[#6F9076]">
                     {step.num}
                   </span>
                   <span className="text-sm font-semibold">{step.title}</span>
@@ -247,9 +244,9 @@ export function LandingPage() {
                 {HOW_IT_WORKS.map((step, idx) => (
                   <div
                     key={step}
-                    className="flex items-center gap-3 rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 dark:border-[#2C4057] dark:bg-[#142235]"
+                    className="flex items-center gap-3 rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 dark:border-[#2C4057] dark:bg-[#000000]"
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#087E59] text-xs font-bold text-white dark:bg-[#44E6B3] dark:text-[#0B1322]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#56735A] text-xs font-bold text-white dark:bg-[#56735A] dark:text-white">
                       {idx + 1}
                     </span>
                     <span className="text-sm font-medium">{step}</span>
@@ -264,7 +261,7 @@ export function LandingPage() {
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Card>
-                  <Sparkles className="h-5 w-5 text-[#087E59] dark:text-[#44E6B3]" />
+                  <Sparkles className="h-5 w-5 text-[#56735A] dark:text-[#6F9076]" />
                   <h3 className="mt-2 font-semibold">Exact Metric Contributions</h3>
                   <p className="mt-1 text-xs text-[#64748B] dark:text-[#A4B7CE]">
                     Deterministic weighted scoring breaks down every score point with benchmark
@@ -272,7 +269,7 @@ export function LandingPage() {
                   </p>
                 </Card>
                 <Card>
-                  <ShieldCheck className="h-5 w-5 text-[#3B82F6]" />
+                  <ShieldCheck className="h-5 w-5 text-[#5D778F]" />
                   <h3 className="mt-2 font-semibold">5 Verification Provenance Tiers</h3>
                   <p className="mt-1 text-xs text-[#64748B] dark:text-[#A4B7CE]">
                     Self-reported, Coach, Academy, Tournament, and Admin verification tracked with
@@ -280,7 +277,7 @@ export function LandingPage() {
                   </p>
                 </Card>
                 <Card>
-                  <Compass className="h-5 w-5 text-[#F59E0B]" />
+                  <Compass className="h-5 w-5 text-[#997444]" />
                   <h3 className="mt-2 font-semibold">Emerging Talent Discovery</h3>
                   <p className="mt-1 text-xs text-[#64748B] dark:text-[#A4B7CE]">
                     Highlights improving athletes with limited exposure separately from institutional
@@ -288,7 +285,7 @@ export function LandingPage() {
                   </p>
                 </Card>
                 <Card>
-                  <FileText className="h-5 w-5 text-[#087E59] dark:text-[#44E6B3]" />
+                  <FileText className="h-5 w-5 text-[#56735A] dark:text-[#6F9076]" />
                   <h3 className="mt-2 font-semibold">Scouting Reports & Pose Lab</h3>
                   <p className="mt-1 text-xs text-[#64748B] dark:text-[#A4B7CE]">
                     Downloadable PDF evaluation snapshots paired with OpenCV athletics running-form
@@ -311,15 +308,15 @@ export function LandingPage() {
                 </h3>
                 <ul className="mt-3 space-y-2 text-sm text-[#64748B] dark:text-[#A4B7CE]">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
                     Digital portfolio PDF export with privacy-first visibility controls
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
                     Actionable AI roadmaps grounded in real metric gaps
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
                     Direct applications to verified trials and academy scholarships
                   </li>
                 </ul>
@@ -332,15 +329,15 @@ export function LandingPage() {
                 </h3>
                 <ul className="mt-3 space-y-2 text-sm text-[#64748B] dark:text-[#A4B7CE]">
                   <li className="flex items-center gap-2">
-                    <Users className="h-4 w-4 text-[#3B82F6]" />
+                    <Users className="h-4 w-4 text-[#5D778F]" />
                     Side-by-side comparison across compatible roles & events
                   </li>
                   <li className="flex items-center gap-2">
-                    <BarChart3 className="h-4 w-4 text-[#3B82F6]" />
+                    <BarChart3 className="h-4 w-4 text-[#5D778F]" />
                     Private scouting notes, shortlists, and trial applicant pipelines
                   </li>
                   <li className="flex items-center gap-2">
-                    <Activity className="h-4 w-4 text-[#3B82F6]" />
+                    <Activity className="h-4 w-4 text-[#5D778F]" />
                     Consent-based real-time messaging and safety reporting
                   </li>
                 </ul>
@@ -380,7 +377,7 @@ export function LandingPage() {
       {/* Footer */}
       <footer
         id="about"
-        className="border-t border-[#CBD5E1] bg-white py-10 text-sm text-[#64748B] dark:border-[#2C4057] dark:bg-[#142235] dark:text-[#A4B7CE]"
+        className="border-t border-[#CBD5E1] bg-white py-10 text-sm text-[#64748B] dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#A4B7CE]"
       >
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:grid-cols-3 sm:px-6">
           <div>

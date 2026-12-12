@@ -192,7 +192,7 @@ function AthleteDashboard() {
                 {latestEval && (
                   <Link
                     to={`/evaluations/${latestEval._id}`}
-                    className="text-xs font-semibold text-[#087E59] hover:underline dark:text-[#44E6B3]"
+                    className="text-xs font-semibold text-[#56735A] hover:underline dark:text-[#6F9076]"
                   >
                     Open explanation
                   </Link>
@@ -209,7 +209,7 @@ function AthleteDashboard() {
                       <Line
                         type="monotone"
                         dataKey="score"
-                        stroke="#44E6B3"
+                        stroke="#6F9076"
                         strokeWidth={2.5}
                         dot={{ r: 4 }}
                         isAnimationActive={false}
@@ -229,7 +229,7 @@ function AthleteDashboard() {
                       <XAxis dataKey="name" />
                       <YAxis allowDecimals={false} />
                       <Tooltip />
-                      <Bar dataKey="count" fill="#44E6B3" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+                      <Bar dataKey="count" fill="#6F9076" radius={[6, 6, 0, 0]} isAnimationActive={false} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -239,13 +239,13 @@ function AthleteDashboard() {
             <Card className="space-y-4 lg:col-span-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+                  <Sparkles className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
                   <h2 className="font-display text-base font-bold">AI insights</h2>
                 </div>
                 {latestEval && (
                   <Link
                     to={`/evaluations/${latestEval._id}`}
-                    className="text-xs font-semibold text-[#3B82F6] hover:underline"
+                    className="text-xs font-semibold text-[#5D778F] hover:underline"
                   >
                     Full breakdown
                   </Link>
@@ -262,7 +262,7 @@ function AthleteDashboard() {
                       <div key={m.key} className="space-y-1">
                         <div className="flex justify-between text-xs">
                           <span className="font-medium">{m.label}</span>
-                          <span className="font-semibold text-[#087E59] dark:text-[#44E6B3]">
+                          <span className="font-semibold text-[#56735A] dark:text-[#6F9076]">
                             {m.averageNormalizedScore.toFixed(1)}
                           </span>
                         </div>
@@ -294,7 +294,7 @@ function AthleteDashboard() {
             <h2 className="font-display text-base font-bold">Recent activity</h2>
             <Link
               to="/performance"
-              className="text-xs font-semibold text-[#087E59] hover:underline dark:text-[#44E6B3]"
+              className="text-xs font-semibold text-[#56735A] hover:underline dark:text-[#6F9076]"
             >
               All records
             </Link>
@@ -303,7 +303,7 @@ function AthleteDashboard() {
             {records.slice(0, 4).map((r) => (
               <div
                 key={r._id}
-                className="flex items-center justify-between rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                className="flex items-center justify-between rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
               >
                 <div className="min-w-0">
                   <p className="truncate font-medium">{r.competitionName}</p>
@@ -323,15 +323,15 @@ function AthleteDashboard() {
         <Card className="space-y-4 lg:col-span-5">
           <h2 className="font-display text-base font-bold">Next actions & opportunities</h2>
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#0B1322]">
+            <div className="rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#000000]">
               <p className="text-[#64748B] dark:text-[#A4B7CE]">Verified / Self</p>
-              <p className="mt-1 font-bold text-[#087E59] dark:text-[#44E6B3]">
+              <p className="mt-1 font-bold text-[#56735A] dark:text-[#6F9076]">
                 {verifiedCount} / {selfReportedCount}
               </p>
             </div>
-            <div className="rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#0B1322]">
+            <div className="rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#000000]">
               <p className="text-[#64748B] dark:text-[#A4B7CE]">Achievements / Req</p>
-              <p className="mt-1 font-bold text-[#3B82F6]">
+              <p className="mt-1 font-bold text-[#5D778F]">
                 {achievements.length} / {pendingConnCount}
               </p>
             </div>
@@ -342,7 +342,7 @@ function AthleteDashboard() {
               (o: { _id: string; title: string; sport: string; city: string; deadline: string }) => (
                 <div
                   key={o._id}
-                  className="rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+                  className="rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#000000]"
                 >
                   <p className="font-semibold">{o.title}</p>
                   <p className="text-[#64748B] dark:text-[#A4B7CE]">
@@ -353,10 +353,10 @@ function AthleteDashboard() {
             )}
           </div>
           <div className="flex flex-wrap gap-3 text-xs font-semibold">
-            <Link to="/evidence" className="inline-flex items-center gap-1 text-[#087E59] hover:underline dark:text-[#44E6B3]">
+            <Link to="/evidence" className="inline-flex items-center gap-1 text-[#56735A] hover:underline dark:text-[#6F9076]">
               Request verification <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-            <Link to="/opportunities" className="inline-flex items-center gap-1 text-[#3B82F6] hover:underline">
+            <Link to="/opportunities" className="inline-flex items-center gap-1 text-[#5D778F] hover:underline">
               Browse trials <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -460,12 +460,12 @@ function ProfessionalDashboard() {
         <Card className="lg:col-span-8">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-[#087E59] dark:text-[#44E6B3]" />
+              <TrendingUp className="h-5 w-5 text-[#56735A] dark:text-[#6F9076]" />
               <h2 className="font-display text-lg font-bold">Emerging athletes</h2>
             </div>
             <Link
               to="/discovery/emerging"
-              className="text-xs font-semibold text-[#087E59] hover:underline dark:text-[#44E6B3]"
+              className="text-xs font-semibold text-[#56735A] hover:underline dark:text-[#6F9076]"
             >
               Open emerging talent
             </Link>
@@ -484,13 +484,13 @@ function ProfessionalDashboard() {
                   <Link
                     key={item.athlete._id}
                     to={`/athletes/${item.athlete._id}`}
-                    className="rounded-xl border border-[#CBD5E1] p-4 transition hover:border-[#087E59] dark:border-[#2C4057] dark:bg-[#0B1322] dark:hover:border-[#44E6B3]"
+                    className="rounded-xl border border-[#CBD5E1] p-4 transition hover:border-[#56735A] dark:border-[#2C4057] dark:bg-[#000000] dark:hover:border-[#6F9076]"
                   >
                     <div className="flex items-center justify-between">
                       <Badge tone="emerald">
                         {item.emergingClassification?.label ?? "Emerging"}
                       </Badge>
-                      <span className="text-xs font-bold text-[#3B82F6]">
+                      <span className="text-xs font-bold text-[#5D778F]">
                         TDS {item.athlete.latestScores?.talentDiscoveryScore?.toFixed(1) ?? "—"}
                       </span>
                     </div>
@@ -509,7 +509,7 @@ function ProfessionalDashboard() {
         <div className="space-y-4 lg:col-span-4">
           <Card className="space-y-3">
             <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4 text-[#3B82F6]" />
+              <Compass className="h-4 w-4 text-[#5D778F]" />
               <h2 className="font-display text-base font-bold">Saved searches</h2>
             </div>
             {(savedSearchesQuery.data ?? []).length === 0 ? (
@@ -523,7 +523,7 @@ function ProfessionalDashboard() {
                     <Link
                       key={s._id}
                       to="/discovery"
-                      className="block rounded-xl border border-[#CBD5E1] px-3 py-2 text-xs font-medium hover:border-[#087E59] dark:border-[#2C4057] dark:bg-[#0B1322] dark:hover:border-[#44E6B3]"
+                      className="block rounded-xl border border-[#CBD5E1] px-3 py-2 text-xs font-medium hover:border-[#56735A] dark:border-[#2C4057] dark:bg-[#000000] dark:hover:border-[#6F9076]"
                     >
                       {s.name}
                     </Link>
@@ -535,7 +535,7 @@ function ProfessionalDashboard() {
 
           <Card className="space-y-2">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+              <ShieldCheck className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
               <h2 className="font-display text-base font-bold">Verification privileges</h2>
             </div>
             <p className="text-sm font-semibold">
@@ -545,7 +545,7 @@ function ProfessionalDashboard() {
             </p>
             <Link
               to="/evidence"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#087E59] hover:underline dark:text-[#44E6B3]"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#56735A] hover:underline dark:text-[#6F9076]"
             >
               Open verification tasks <ArrowRight className="h-3.5 w-3.5" />
             </Link>

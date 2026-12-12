@@ -45,10 +45,10 @@ function getOverviewRoute(role?: string): string {
 }
 
 function getInitials(name?: string): string {
-  if (!name) return "AQ";
+  if (!name) return "U";
   const cleaned = name.replace(/\([^)]*\)/g, "").trim();
   const parts = cleaned.split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "AQ";
+  if (parts.length === 0) return "U";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
@@ -235,10 +235,10 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#EAF0F6] text-[#15283B] dark:bg-[#0B1322] dark:text-[#EAF1FA]">
+    <div className="min-h-screen bg-[#EAF0F6] text-[#15283B] dark:bg-[#000000] dark:text-[#EAF1FA]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[#44E6B3] focus:px-3 focus:py-2 focus:font-semibold focus:text-[#0B1322]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[#6F9076] focus:px-3 focus:py-2 focus:font-semibold focus:text-[#000000]"
       >
         Skip to main content
       </a>
@@ -246,7 +246,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       {/* Mobile Drawer Backdrop */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#0B1322]/70 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-[#000000]/70 backdrop-blur-sm lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -255,25 +255,22 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       <aside
         aria-label="Primary Sidebar Navigation"
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-[#CBD5E1] bg-white transition-transform dark:border-[#2C4057] dark:bg-[#142235] lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-[#CBD5E1] bg-white transition-transform dark:border-[#2C4057] dark:bg-[#000000] lg:translate-x-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-[#CBD5E1] px-5 dark:border-[#2C4057]">
           <Link
             to="/"
-            className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight text-[#15283B] dark:text-[#EAF1FA]"
+            className="font-display text-lg font-extrabold tracking-tight text-[#15283B] dark:text-[#EAF1FA]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#087E59] text-xs font-extrabold text-white dark:bg-[#44E6B3] dark:text-[#0B1322]">
-              AQ
-            </span>
             <span>AthletiQ AI</span>
           </Link>
           <button
             type="button"
             aria-label="Close navigation menu"
             onClick={() => setMobileOpen(false)}
-            className="rounded-lg p-2 text-[#64748B] hover:bg-slate-100 lg:hidden dark:text-[#A4B7CE] dark:hover:bg-[#0B1322]"
+            className="rounded-lg p-2 text-[#64748B] hover:bg-slate-100 lg:hidden dark:text-[#A4B7CE] dark:hover:bg-[#000000]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -300,8 +297,8 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                   return cn(
                     "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
                     active
-                      ? "bg-[#087E59] text-white dark:bg-[#44E6B3]/15 dark:text-[#44E6B3] dark:ring-1 dark:ring-[#44E6B3]/40"
-                      : "text-[#64748B] hover:bg-slate-100 hover:text-[#15283B] dark:text-[#A4B7CE] dark:hover:bg-[#0B1322]/70 dark:hover:text-[#EAF1FA]"
+                      ? "bg-[#56735A] text-white dark:ring-1 dark:ring-[#6F9076]/40"
+                      : "text-[#64748B] hover:bg-slate-100 hover:text-[#15283B] dark:text-[#A4B7CE] dark:hover:bg-[#000000]/70 dark:hover:text-[#EAF1FA]"
                   );
                 }}
               >
@@ -331,13 +328,13 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Wrapper */}
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[#CBD5E1] bg-white/95 px-4 backdrop-blur dark:border-[#2C4057] dark:bg-[#142235]/95 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[#CBD5E1] bg-white/95 px-4 backdrop-blur dark:border-[#2C4057] dark:bg-[#000000]/95 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               aria-label="Open navigation menu"
               onClick={() => setMobileOpen(true)}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#64748B] hover:bg-slate-100 lg:hidden dark:text-[#A4B7CE] dark:hover:bg-[#0B1322]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#64748B] hover:bg-slate-100 lg:hidden dark:text-[#A4B7CE] dark:hover:bg-[#000000]"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -368,7 +365,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                 onChange={(e) => setWorkspaceQuery(e.target.value)}
                 placeholder="Search workspace"
                 aria-label="Search workspace"
-                className="w-full rounded-lg border border-[#CBD5E1] bg-[#EAF0F6]/60 py-1.5 pl-9 pr-3 text-xs text-[#15283B] placeholder:text-[#64748B] focus:border-[#087E59] focus:outline-none dark:border-[#2C4057] dark:bg-[#0B1322] dark:text-[#EAF1FA] dark:placeholder:text-[#A4B7CE]/70 dark:focus:border-[#44E6B3]"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-[#EAF0F6]/60 py-1.5 pl-9 pr-3 text-xs text-[#15283B] placeholder:text-[#64748B] focus:border-[#56735A] focus:outline-none dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#EAF1FA] dark:placeholder:text-[#A4B7CE]/70 dark:focus:border-[#6F9076]"
               />
             </div>
           </form>
@@ -378,7 +375,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               type="button"
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
               onClick={toggleTheme}
-              className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#CBD5E1] text-[#15283B] hover:bg-slate-100 dark:border-[#2C4057] dark:text-[#A4B7CE] dark:hover:bg-[#0B1322]"
+              className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#CBD5E1] text-[#15283B] hover:bg-slate-100 dark:border-[#2C4057] dark:text-[#A4B7CE] dark:hover:bg-[#000000]"
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -388,7 +385,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                 type="button"
                 aria-label="Notifications"
                 onClick={() => setNotifOpen((o) => !o)}
-                className="relative flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#CBD5E1] text-[#15283B] hover:bg-slate-100 dark:border-[#2C4057] dark:text-[#A4B7CE] dark:hover:bg-[#0B1322]"
+                className="relative flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#CBD5E1] text-[#15283B] hover:bg-slate-100 dark:border-[#2C4057] dark:text-[#A4B7CE] dark:hover:bg-[#000000]"
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 && (
@@ -399,13 +396,13 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-[#CBD5E1] bg-white p-3 shadow-xl dark:border-[#2C4057] dark:bg-[#142235]">
+                <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-[#CBD5E1] bg-white p-3 shadow-xl dark:border-[#2C4057] dark:bg-[#000000]">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-semibold">Notifications</span>
                     <button
                       type="button"
                       onClick={handleMarkRead}
-                      className="text-xs font-medium text-[#087E59] hover:underline dark:text-[#44E6B3]"
+                      className="text-xs font-medium text-[#56735A] hover:underline dark:text-[#6F9076]"
                     >
                       Mark all read
                     </button>
@@ -422,8 +419,8 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                           className={cn(
                             "rounded-xl p-2.5 text-xs",
                             n.read
-                              ? "bg-slate-50 dark:bg-[#0B1322]"
-                              : "bg-emerald-50 dark:bg-[#44E6B3]/10"
+                              ? "bg-slate-50 dark:bg-[#000000]"
+                              : "bg-emerald-50 dark:bg-[#19281C]"
                           )}
                         >
                           <p className="font-semibold text-[#15283B] dark:text-[#EAF1FA]">
@@ -441,7 +438,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <Link
               to={user?.role === "athlete" ? "/profile" : "/settings"}
               aria-label="Account profile"
-              className="hidden h-9 min-w-[36px] items-center justify-center rounded-full bg-[#087E59]/15 px-2.5 text-xs font-bold text-[#087E59] sm:inline-flex dark:bg-[#44E6B3]/15 dark:text-[#44E6B3]"
+              className="hidden h-9 min-w-[36px] items-center justify-center rounded-full bg-[#56735A]/15 px-2.5 text-xs font-bold text-[#56735A] sm:inline-flex dark:bg-[#203828] dark:text-[#EAF1FA]"
             >
               {getInitials(user?.fullName)}
             </Link>
@@ -456,7 +453,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
       {/* Mobile Bottom Navigation Bar (<= 767px) */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="no-print fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#CBD5E1] bg-white/95 px-1 py-1 backdrop-blur md:hidden dark:border-[#2C4057] dark:bg-[#142235]/95"
+        className="no-print fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#CBD5E1] bg-white/95 px-1 py-1 backdrop-blur md:hidden dark:border-[#2C4057] dark:bg-[#000000]/95"
       >
         {mobileTabs.map((tab) => {
           const Icon = tab.icon;
@@ -468,7 +465,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                 cn(
                   "flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-0.5 rounded-lg px-2 py-1 text-[11px] font-medium",
                   isActive
-                    ? "text-[#087E59] dark:text-[#44E6B3]"
+                    ? "text-[#56735A] dark:text-[#6F9076]"
                     : "text-[#64748B] dark:text-[#A4B7CE]"
                 )
               }

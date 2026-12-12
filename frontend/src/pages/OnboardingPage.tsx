@@ -177,10 +177,10 @@ export function OnboardingPage() {
                 onClick={() => setStep(stage.stepRange[0])}
                 className={`rounded-xl border px-3 py-2.5 text-left transition ${
                   active
-                    ? "border-[#087E59] bg-emerald-50 text-[#087E59] dark:border-[#44E6B3] dark:bg-[#44E6B3]/15 dark:text-[#44E6B3]"
+                    ? "border-[#56735A] bg-emerald-50 text-[#56735A] dark:border-[#6F9076] dark:bg-[#203828] dark:text-[#EAF1FA]"
                     : passed
-                      ? "border-emerald-300/60 bg-white dark:border-[#2C4057] dark:bg-[#142235]"
-                      : "border-[#CBD5E1] bg-white dark:border-[#2C4057] dark:bg-[#142235]"
+                      ? "border-emerald-300/60 bg-white dark:border-[#2C4057] dark:bg-[#000000]"
+                      : "border-[#CBD5E1] bg-white dark:border-[#2C4057] dark:bg-[#000000]"
                 }`}
               >
                 <p className="text-[11px] font-bold">{stage.code}</p>
@@ -206,9 +206,9 @@ export function OnboardingPage() {
                     onClick={() => setStep(idx + 1)}
                     className={`h-2 w-5 rounded-full ${
                       step === idx + 1
-                        ? "bg-[#087E59] dark:bg-[#44E6B3]"
+                        ? "bg-[#56735A] dark:bg-[#56735A]"
                         : idx + 1 < step
-                          ? "bg-emerald-300 dark:bg-[#44E6B3]/40"
+                          ? "bg-emerald-300 dark:bg-[#56735A]/40"
                           : "bg-slate-300 dark:bg-[#2C4057]"
                     }`}
                   />
@@ -288,7 +288,7 @@ export function OnboardingPage() {
                     onClick={() => toggleSport(s)}
                     className={`rounded-xl border p-4 text-left capitalize transition ${
                       sports.includes(s)
-                        ? "border-[#087E59] bg-emerald-50 dark:border-[#44E6B3] dark:bg-[#44E6B3]/15"
+                        ? "border-[#56735A] bg-emerald-50 dark:border-[#6F9076] dark:bg-[#203828]"
                         : "border-[#CBD5E1] dark:border-[#2C4057]"
                     }`}
                   >
@@ -449,7 +449,7 @@ export function OnboardingPage() {
             )}
 
             {step === 8 && (
-              <div className="space-y-2 rounded-xl bg-slate-50 p-4 text-sm dark:bg-[#0B1322]">
+              <div className="space-y-2 rounded-xl bg-slate-50 p-4 text-sm dark:bg-[#000000]">
                 <p>
                   <strong>Name:</strong> {fullName}
                 </p>
@@ -500,11 +500,11 @@ export function OnboardingPage() {
               {checklist.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center justify-between rounded-xl border border-[#CBD5E1] px-3 py-2.5 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+                  className="flex items-center justify-between rounded-xl border border-[#CBD5E1] px-3 py-2.5 text-xs dark:border-[#2C4057] dark:bg-[#000000]"
                 >
                   <span>{item.label}</span>
                   {item.done ? (
-                    <CheckCircle2 className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
                   ) : (
                     <Circle className="h-4 w-4 text-[#64748B] dark:text-[#A4B7CE]" />
                   )}

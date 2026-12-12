@@ -128,7 +128,7 @@ export function NetworkingPage() {
                   return (
                     <div
                       key={c._id}
-                      className="rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+                      className="rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#000000]"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-bold">{other?.fullName}</span>
@@ -219,7 +219,7 @@ export function NetworkingPage() {
 
             {selectedConvId ? (
               <>
-                <div className="max-h-72 space-y-2 overflow-y-auto rounded-xl border border-[#CBD5E1] bg-slate-50 p-3 dark:border-[#2C4057] dark:bg-[#0B1322]">
+                <div className="max-h-72 space-y-2 overflow-y-auto rounded-xl border border-[#CBD5E1] bg-slate-50 p-3 dark:border-[#2C4057] dark:bg-[#000000]">
                   {(messagesQuery.data ?? []).map(
                     (m: { _id: string; senderId: string; content: string; createdAt: string }) => {
                       const mine = m.senderId === user?.id;
@@ -228,8 +228,8 @@ export function NetworkingPage() {
                           key={m._id}
                           className={`max-w-md rounded-xl px-3.5 py-2 text-sm ${
                             mine
-                              ? "ml-auto bg-[#087E59] text-white dark:bg-[#44E6B3] dark:text-[#0B1322]"
-                              : "bg-white text-[#15283B] dark:bg-[#142235] dark:text-[#EAF1FA]"
+                              ? "ml-auto bg-[#56735A] text-white dark:bg-[#56735A] dark:text-white"
+                              : "bg-white text-[#15283B] dark:bg-[#000000] dark:text-[#EAF1FA]"
                           }`}
                         >
                           <p>{m.content}</p>
@@ -246,7 +246,7 @@ export function NetworkingPage() {
                     value={msgInput}
                     onChange={(e) => setMsgInput(e.target.value)}
                     placeholder="Write a message"
-                    className="flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                    className="flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
                   />
                   <Button type="submit">
                     <Send className="h-4 w-4" /> Send
@@ -371,8 +371,8 @@ export function OpportunitiesPage() {
               onClick={() => setSportFilter(key)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 sportFilter === key
-                  ? "bg-[#087E59] text-white dark:bg-[#44E6B3] dark:text-[#0B1322]"
-                  : "border border-[#CBD5E1] bg-white text-[#64748B] dark:border-[#2C4057] dark:bg-[#142235] dark:text-[#A4B7CE]"
+                  ? "bg-[#56735A] text-white dark:bg-[#56735A] dark:text-white"
+                  : "border border-[#CBD5E1] bg-white text-[#64748B] dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#A4B7CE]"
               }`}
             >
               {label}

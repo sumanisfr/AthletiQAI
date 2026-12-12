@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AthleteRunnerGraphic } from "@/components/AthleteRunnerGraphic";
 import {
@@ -21,11 +21,21 @@ function getDashboardRouteForRole(role: string) {
   return "/athlete/dashboard";
 }
 
+const localDemoAccounts = [
+  { role: "athlete", email: "arjun.athlete@demo.athletiq.local", label: "Emerging Athletics Sprinter" },
+  { role: "coach", email: "meera.coach@demo.athletiq.local", label: "Verified Athletics & Cricket Coach" },
+  { role: "scout", email: "vikram.scout@demo.athletiq.local", label: "Verified Multi-Sport Scout" },
+  { role: "organization", email: "kalinga.academy@demo.athletiq.local", label: "Verified Sports Academy" },
+  { role: "admin", email: "admin@demo.athletiq.local", label: "Platform Administrator" },
+];
+const localDemoPassword = "DemoPass@2026!";
+
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [selectedRoleHint, setSelectedRoleHint] = useState<
     "athlete" | "coach" | "scout" | "organization"
   >("athlete");
@@ -36,6 +46,14 @@ export function LoginPage() {
     queryKey: ["demo-accounts"],
     queryFn: async () => (await api.get("/auth/demo-accounts")).data.data,
   });
+  const demoAccounts = demoQuery.data?.enabled
+    ? (demoQuery.data.accounts as typeof localDemoAccounts)
+    : import.meta.env.DEV
+      ? localDemoAccounts
+      : [];
+  const demoPassword = demoQuery.data?.enabled
+    ? demoQuery.data.defaultPassword
+    : localDemoPassword;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,18 +70,15 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EAF0F6] px-4 py-8 text-[#15283B] dark:bg-[#0B1322] dark:text-[#EAF1FA] sm:py-12">
+    <div className="min-h-screen bg-[#EAF0F6] px-4 py-8 text-[#15283B] dark:bg-[#000000] dark:text-[#EAF1FA] sm:py-12">
       <PageTransition className="mx-auto max-w-5xl space-y-6">
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5 font-display text-xl font-extrabold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#087E59] text-xs font-extrabold text-white dark:bg-[#44E6B3] dark:text-[#0B1322]">
-              AQ
-            </span>
+          <Link to="/" className="font-display text-xl font-extrabold">
             <span>AthletiQ AI</span>
           </Link>
           <Link
             to="/register"
-            className="text-xs font-semibold text-[#087E59] hover:underline dark:text-[#44E6B3]"
+            className="text-xs font-semibold text-[#56735A] hover:underline dark:text-[#6F9076]"
           >
             Need a new account? Create one
           </Link>
@@ -73,7 +88,7 @@ export function LoginPage() {
           {/* Left Form Column */}
           <Card className="space-y-6 lg:col-span-6">
             <div>
-              <h1 className="font-display text-2xl font-bold">Welcome back</h1>
+              <h1 className="font-display text-2xl font-bold">Welcome!</h1>
               <p className="mt-1 text-sm text-[#64748B] dark:text-[#A4B7CE]">
                 Sign in with your verified account or select a local demo persona.
               </p>
@@ -98,22 +113,37 @@ export function LoginPage() {
                 <label htmlFor="login-password" className="block text-sm font-medium">
                   Password
                 </label>
-                <input
-                  id="login-password"
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className={inputClassName}
-                />
+                <div className="relative">
+                  <input
+                    id="login-password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className={`${inputClassName} pr-10`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                    className="absolute inset-y-0 right-0 flex items-center px-3 text-[#64748B] hover:text-[#15283B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#56735A] dark:text-[#A4B7CE] dark:hover:text-[#EAF1FA] dark:focus-visible:ring-[#6F9076]"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <Link to="/forgot-password" className="text-[#3B82F6] hover:underline">
+                <Link to="/forgot-password" className="text-[#5D778F] hover:underline">
                   Forgot password?
                 </Link>
                 <Link
                   to={`/register?role=${selectedRoleHint}`}
-                  className="text-[#087E59] hover:underline dark:text-[#44E6B3]"
+                  className="text-[#56735A] hover:underline dark:text-[#6F9076]"
                 >
                   Create {selectedRoleHint} account
                 </Link>
@@ -140,8 +170,8 @@ export function LoginPage() {
                     }}
                     className={`rounded-xl border px-3 py-2 text-xs font-semibold capitalize transition ${
                       selectedRoleHint === roleOption
-                        ? "border-[#087E59] bg-emerald-50 text-[#087E59] dark:border-[#44E6B3] dark:bg-[#44E6B3]/15 dark:text-[#44E6B3]"
-                        : "border-[#CBD5E1] hover:border-[#087E59] dark:border-[#2C4057] dark:hover:border-[#44E6B3]"
+                        ? "border-[#56735A] bg-emerald-50 text-[#56735A] dark:border-[#6F9076] dark:bg-[#203828] dark:text-[#EAF1FA]"
+                        : "border-[#CBD5E1] hover:border-[#56735A] dark:border-[#2C4057] dark:hover:border-[#6F9076]"
                     }`}
                   >
                     {roleOption}
@@ -155,7 +185,7 @@ export function LoginPage() {
           <div className="space-y-4 lg:col-span-6">
             <Card className="space-y-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#087E59] dark:text-[#44E6B3]">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#56735A] dark:text-[#6F9076]">
                   Your next chapter
                 </p>
                 <h2 className="mt-1 font-display text-2xl font-bold">Start with your game.</h2>
@@ -170,7 +200,7 @@ export function LoginPage() {
                 badgeMain="Verified records first"
               />
               <div className="flex items-center gap-2 text-xs text-[#64748B] dark:text-[#A4B7CE]">
-                <ShieldCheck className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+                <ShieldCheck className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
                 <span>
                   Short-lived JWT tokens + rotating HttpOnly refresh sessions. Admins cannot
                   register publicly.
@@ -178,10 +208,10 @@ export function LoginPage() {
               </div>
             </Card>
 
-            {demoQuery.data?.enabled && (
-              <Card className="space-y-3 border-emerald-300 dark:border-[#44E6B3]/30">
+            {demoAccounts.length > 0 && (
+              <Card className="space-y-3 border-emerald-300 dark:border-[#6F9076]/30">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#087E59] dark:text-[#44E6B3]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#56735A] dark:text-[#6F9076]">
                     Demo Accounts (Synthetic Showcase)
                   </p>
                   <Badge tone="amber">Demo Mode</Badge>
@@ -190,17 +220,15 @@ export function LoginPage() {
                   Click any persona below to populate sign-in credentials:
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {(
-                    demoQuery.data.accounts as Array<{ role: string; email: string; label: string }>
-                  ).map((acc) => (
+                  {demoAccounts.map((acc) => (
                     <button
                       key={acc.email}
                       type="button"
                       onClick={() => {
                         setEmail(acc.email);
-                        setPassword(demoQuery.data.defaultPassword);
+                        setPassword(demoPassword);
                       }}
-                      className="flex items-center justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 text-left text-xs transition hover:border-[#087E59] dark:border-[#2C4057] dark:bg-[#0B1322] dark:hover:border-[#44E6B3]"
+                      className="flex items-center justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 text-left text-xs transition hover:border-[#56735A] dark:border-[#2C4057] dark:bg-[#000000] dark:hover:border-[#6F9076]"
                     >
                       <span className="truncate font-medium">{acc.label}</span>
                       <Badge tone="blue">{acc.role}</Badge>
@@ -263,18 +291,15 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EAF0F6] px-4 py-8 text-[#15283B] dark:bg-[#0B1322] dark:text-[#EAF1FA] sm:py-12">
+    <div className="min-h-screen bg-[#EAF0F6] px-4 py-8 text-[#15283B] dark:bg-[#000000] dark:text-[#EAF1FA] sm:py-12">
       <PageTransition className="mx-auto max-w-5xl space-y-6">
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5 font-display text-xl font-extrabold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#087E59] text-xs font-extrabold text-white dark:bg-[#44E6B3] dark:text-[#0B1322]">
-              AQ
-            </span>
+          <Link to="/" className="font-display text-xl font-extrabold">
             <span>AthletiQ AI</span>
           </Link>
           <Link
             to="/login"
-            className="text-xs font-semibold text-[#087E59] hover:underline dark:text-[#44E6B3]"
+            className="text-xs font-semibold text-[#56735A] hover:underline dark:text-[#6F9076]"
           >
             Already registered? Sign in
           </Link>
@@ -302,7 +327,7 @@ export function RegisterPage() {
                       onClick={() => setRole(r)}
                       className={`rounded-xl border px-3 py-2 text-xs font-semibold capitalize transition ${
                         role === r
-                          ? "border-[#087E59] bg-emerald-50 text-[#087E59] dark:border-[#44E6B3] dark:bg-[#44E6B3]/15 dark:text-[#44E6B3]"
+                          ? "border-[#56735A] bg-emerald-50 text-[#56735A] dark:border-[#6F9076] dark:bg-[#203828] dark:text-[#EAF1FA]"
                           : "border-[#CBD5E1] dark:border-[#2C4057]"
                       }`}
                     >
@@ -370,7 +395,7 @@ export function RegisterPage() {
               </div>
 
               {role !== "athlete" && (
-                <div className="space-y-3 rounded-xl border border-[#CBD5E1] p-3.5 dark:border-[#2C4057] dark:bg-[#0B1322]">
+                <div className="space-y-3 rounded-xl border border-[#CBD5E1] p-3.5 dark:border-[#2C4057] dark:bg-[#000000]">
                   <p className="text-xs font-medium text-amber-600 dark:text-amber-300">
                     Professional evidence-verification privileges require administrator approval after
                     registration.
@@ -421,11 +446,11 @@ export function RegisterPage() {
                 />
                 <span>
                   I consent to performance data processing under the{" "}
-                  <Link to="/privacy" className="text-[#3B82F6] underline">
+                  <Link to="/privacy" className="text-[#5D778F] underline">
                     Privacy Policy
                   </Link>{" "}
                   and{" "}
-                  <Link to="/terms" className="text-[#3B82F6] underline">
+                  <Link to="/terms" className="text-[#5D778F] underline">
                     Terms of Use
                   </Link>
                   .
@@ -440,7 +465,7 @@ export function RegisterPage() {
 
           <Card className="space-y-4 lg:col-span-5">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#087E59] dark:text-[#44E6B3]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#56735A] dark:text-[#6F9076]">
                 Your next chapter
               </p>
               <h2 className="mt-1 font-display text-2xl font-bold">Start with your game.</h2>
@@ -497,7 +522,7 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#EAF0F6] px-4 dark:bg-[#0B1322]">
+    <div className="flex min-h-screen items-center justify-center bg-[#EAF0F6] px-4 dark:bg-[#000000]">
       <Card className="w-full max-w-md space-y-4">
         <h1 className="font-display text-xl font-bold">Password Recovery</h1>
         {msg && <AlertBanner type="success" message={msg} />}
@@ -555,7 +580,7 @@ export function ForgotPasswordPage() {
             </Button>
           </form>
         )}
-        <Link to="/login" className="block text-center text-xs text-[#3B82F6] hover:underline">
+        <Link to="/login" className="block text-center text-xs text-[#5D778F] hover:underline">
           Back to Login
         </Link>
       </Card>

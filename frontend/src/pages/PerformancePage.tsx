@@ -187,7 +187,7 @@ export function PerformancePage() {
                     schemasQuery.data?.sportSchemas?.sports?.[s]?.positions?.[0]?.id ?? "";
                   setEvalPosition(nextPos);
                 }}
-                className="mt-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                className="mt-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
               >
                 <option value="cricket">Cricket</option>
                 <option value="football">Football</option>
@@ -202,7 +202,7 @@ export function PerformancePage() {
               <select
                 value={evalPosition}
                 onChange={(e) => setEvalPosition(e.target.value)}
-                className="mt-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                className="mt-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
               >
                 {positions.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -245,8 +245,8 @@ export function PerformancePage() {
                   onClick={() => setFilterTab(key)}
                   className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                     filterTab === key
-                      ? "bg-[#087E59] text-white dark:bg-[#44E6B3] dark:text-[#0B1322]"
-                      : "bg-slate-100 text-[#64748B] dark:bg-[#0B1322] dark:text-[#A4B7CE]"
+                      ? "bg-[#56735A] text-white dark:bg-[#56735A] dark:text-white"
+                      : "bg-slate-100 text-[#64748B] dark:bg-[#000000] dark:text-[#A4B7CE]"
                   }`}
                 >
                   {label}
@@ -335,7 +335,7 @@ export function PerformancePage() {
         <Card className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Upload className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+              <Upload className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
               <h2 className="font-display text-base font-bold">
                 Import records ({evalSport} / {evalPosition})
               </h2>
@@ -352,7 +352,7 @@ export function PerformancePage() {
             placeholder={
               "performedAt,competitionName,completion_time,sprint_speed,technique_assessment\n2026-06-01,District Heat 1,12.40,7.5,7.5"
             }
-            className="w-full rounded-xl border border-[#CBD5E1] bg-white p-3 font-mono text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+            className="w-full rounded-xl border border-[#CBD5E1] bg-white p-3 font-mono text-xs dark:border-[#2C4057] dark:bg-[#000000]"
           />
           <Button size="sm" onClick={handleCsvImport} disabled={!csvText.trim()}>
             Import CSV rows

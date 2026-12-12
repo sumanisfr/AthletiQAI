@@ -15,12 +15,12 @@
   }
 
   .dark body {
-    background-color: #0B1322;
+    background-color: #000000;
     color: #EAF1FA;
   }
 
   :focus-visible {
-    outline: 2px solid #44E6B3;
+    outline: 2px solid #6F9076;
     outline-offset: 2px;
   }
 }

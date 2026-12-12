@@ -51,7 +51,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-[#CBD5E1] bg-white p-5 shadow-sm dark:border-[#2C4057] dark:bg-[#142235]",
+        "rounded-2xl border border-[#CBD5E1] bg-white p-5 shadow-sm dark:border-[#2C4057] dark:bg-[#000000]",
         className
       )}
     >
@@ -72,13 +72,13 @@ export function Button({
   size?: "sm" | "md" | "lg";
 }) {
   const base =
-    "inline-flex min-h-[40px] sm:min-h-0 items-center justify-center gap-2 rounded-lg font-medium transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#44E6B3] disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex min-h-[40px] sm:min-h-0 items-center justify-center gap-2 rounded-lg font-medium transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6F9076] disabled:cursor-not-allowed disabled:opacity-50";
   const variants = {
     primary:
-      "bg-[#087E59] text-white hover:bg-[#06694a] dark:bg-[#44E6B3] dark:text-[#0B1322] dark:font-semibold dark:hover:bg-[#32d4a1]",
-    secondary: "bg-[#3B82F6] text-white hover:bg-blue-600",
+      "bg-[#56735A] text-white hover:bg-[#48624C] dark:font-semibold",
+    secondary: "bg-[#5D778F] text-white hover:bg-blue-600",
     outline:
-      "border border-[#CBD5E1] bg-white text-[#15283B] hover:bg-slate-50 dark:border-[#2C4057] dark:bg-[#0B1322] dark:text-[#EAF1FA] dark:hover:bg-[#142235]",
+      "border border-[#CBD5E1] bg-white text-[#15283B] hover:bg-slate-50 dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#EAF1FA] dark:hover:bg-[#000000]",
     danger: "bg-[#EF4444] text-white hover:bg-red-600",
     ghost:
       "text-[#15283B] hover:bg-slate-200/70 dark:text-[#A4B7CE] dark:hover:bg-[#1e314a] dark:hover:text-[#EAF1FA]",
@@ -110,12 +110,12 @@ export function Badge({
 }) {
   const tones = {
     neutral:
-      "bg-slate-100 text-[#15283B] border border-slate-200 dark:bg-[#0B1322] dark:text-[#A4B7CE] dark:border-[#2C4057]",
+      "bg-slate-100 text-[#15283B] border border-slate-200 dark:bg-[#000000] dark:text-[#A4B7CE] dark:border-[#2C4057]",
     emerald:
-      "bg-emerald-50 text-[#087E59] border border-emerald-200 dark:bg-[#44E6B3]/15 dark:text-[#44E6B3] dark:border-[#44E6B3]/30",
-    blue: "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30",
+      "bg-emerald-50 text-[#56735A] border border-emerald-200 dark:bg-[#203828] dark:text-[#EAF1FA] dark:border-[#6F9076]/30",
+    blue: "bg-[#5D778F] text-white border border-[#5D778F]",
     amber:
-      "bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30",
+      "bg-[#997444] text-[#000000] border border-[#997444]",
     red: "bg-red-50 text-red-700 border border-red-200 dark:bg-red-500/15 dark:text-red-300 dark:border-red-500/30",
   };
   return (
@@ -171,14 +171,14 @@ export function ProgressBar({
       ? Math.max(0, Math.min(100, (value / max) * 100))
       : 0;
   const barColors = {
-    emerald: "bg-[#087E59] dark:bg-[#44E6B3]",
-    blue: "bg-[#3B82F6]",
-    amber: "bg-[#F59E0B]",
+    emerald: "bg-[#56735A]",
+    blue: "bg-[#5D778F]",
+    amber: "bg-[#997444]",
   };
   return (
     <div
       className={cn(
-        "h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-[#0B1322]",
+        "h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-[#000000]",
         className
       )}
     >
@@ -248,7 +248,7 @@ export function SearchBar({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="w-full rounded-lg border border-[#CBD5E1] bg-white py-2 pl-9 pr-3 text-sm text-[#15283B] placeholder:text-[#64748B] focus:border-[#087E59] focus:outline-none dark:border-[#2C4057] dark:bg-[#0B1322] dark:text-[#EAF1FA] dark:placeholder:text-[#A4B7CE]/70 dark:focus:border-[#44E6B3]"
+        className="w-full rounded-lg border border-[#CBD5E1] bg-white py-2 pl-9 pr-3 text-sm text-[#15283B] placeholder:text-[#64748B] focus:border-[#56735A] focus:outline-none dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#EAF1FA] dark:placeholder:text-[#A4B7CE]/70 dark:focus:border-[#6F9076]"
       />
     </div>
   );
@@ -273,7 +273,7 @@ export function Skeleton({ className = "h-6 w-full" }: { className?: string }) {
     <div
       aria-hidden="true"
       className={cn(
-        "animate-pulse rounded-lg bg-slate-200 dark:bg-[#1d3048]",
+        "animate-pulse rounded-lg bg-slate-200 dark:bg-[#1A1A1A]",
         className
       )}
     />
@@ -291,7 +291,7 @@ export function AlertBanner({
     error:
       "border-red-300 bg-red-50 text-red-900 dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-200",
     success:
-      "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-[#44E6B3]/40 dark:bg-[#44E6B3]/10 dark:text-[#44E6B3]",
+      "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-[#6F9076]/40 dark:bg-[#19281C] dark:text-[#EAF1FA]",
     info:
       "border-blue-300 bg-blue-50 text-blue-900 dark:border-blue-500/40 dark:bg-blue-950/40 dark:text-blue-200",
   };
@@ -346,7 +346,7 @@ export function ConfirmDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1322]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/75 p-4 backdrop-blur-sm"
     >
       <Card className="w-full max-w-md space-y-4">
         <h3
@@ -370,4 +370,4 @@ export function ConfirmDialog({
 }
 
 export const inputClassName =
-  "mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#15283B] focus:border-[#087E59] focus:outline-none dark:border-[#2C4057] dark:bg-[#0B1322] dark:text-[#EAF1FA] dark:focus:border-[#44E6B3]";
+  "mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#15283B] focus:border-[#56735A] focus:outline-none dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#EAF1FA] dark:focus:border-[#6F9076]";

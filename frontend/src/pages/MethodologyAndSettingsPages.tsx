@@ -16,7 +16,7 @@ import { api, extractApiError } from "@/services/api";
 
 export function MethodologyPage() {
   return (
-    <div className="min-h-screen bg-[#EAF0F6] px-4 py-10 text-[#15283B] dark:bg-[#0B1322] dark:text-[#EAF1FA] sm:px-6">
+    <div className="min-h-screen bg-[#EAF0F6] px-4 py-10 text-[#15283B] dark:bg-[#000000] dark:text-[#EAF1FA] sm:px-6">
       <PageTransition className="mx-auto max-w-4xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -218,9 +218,9 @@ export function SettingsPage() {
 
 export function LegalPage({ type }: { type: "privacy" | "terms" }) {
   return (
-    <div className="min-h-screen bg-[#EAF0F6] px-4 py-12 text-[#15283B] dark:bg-[#0B1322] dark:text-[#EAF1FA] sm:px-6">
+    <div className="min-h-screen bg-[#EAF0F6] px-4 py-12 text-[#15283B] dark:bg-[#000000] dark:text-[#EAF1FA] sm:px-6">
       <div className="mx-auto max-w-3xl space-y-4">
-        <Link to="/" className="text-sm font-medium text-[#3B82F6] hover:underline">
+        <Link to="/" className="text-sm font-medium text-[#5D778F] hover:underline">
           ← Back to Home
         </Link>
         <h1 className="font-display text-3xl font-bold">

@@ -123,7 +123,7 @@ export function VerificationQueuePage() {
               {items.map((v) => (
                 <div
                   key={v._id}
-                  className="space-y-3 rounded-xl border border-[#CBD5E1] p-4 dark:border-[#2C4057] dark:bg-[#0B1322]"
+                  className="space-y-3 rounded-xl border border-[#CBD5E1] p-4 dark:border-[#2C4057] dark:bg-[#000000]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -162,7 +162,7 @@ export function VerificationQueuePage() {
                         onChange={(e) =>
                           setNotesById((prev) => ({ ...prev, [v._id]: e.target.value }))
                         }
-                        className="min-w-[200px] flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs dark:border-[#2C4057] dark:bg-[#142235]"
+                        className="min-w-[200px] flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs dark:border-[#2C4057] dark:bg-[#000000]"
                       />
                       <Button size="sm" onClick={() => handleDecision(v._id, "approved")}>
                         <CheckCircle2 className="h-3.5 w-3.5" /> Approve
@@ -287,7 +287,7 @@ export function OrganizationDashboardPage() {
             {stages.map(([key, label]) => (
               <div
                 key={key}
-                className="rounded-xl border border-[#CBD5E1] p-3 text-center dark:border-[#2C4057] dark:bg-[#0B1322]"
+                className="rounded-xl border border-[#CBD5E1] p-3 text-center dark:border-[#2C4057] dark:bg-[#000000]"
               >
                 <p className="text-xs text-[#64748B] dark:text-[#A4B7CE]">{label}</p>
                 <p className="mt-1 font-display text-xl font-bold">{pipeline[key] ?? 0}</p>
@@ -336,7 +336,7 @@ export function OrganizationDashboardPage() {
                       <td className="py-2.5 pr-3 font-semibold">
                         <Link
                           to={`/athletes/${app.athleteId?._id}`}
-                          className="text-[#3B82F6] hover:underline"
+                          className="text-[#5D778F] hover:underline"
                         >
                           {app.athleteId?.fullName ?? "Athlete"}
                         </Link>
@@ -543,7 +543,7 @@ export function AdminConsolePage() {
                 }) => (
                   <div
                     key={p._id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
                   >
                     <div>
                       <p className="font-bold">
@@ -575,7 +575,7 @@ export function AdminConsolePage() {
                 (o: { _id: string; name: string; organizationType: string; city: string }) => (
                   <div
                     key={o._id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
                   >
                     <div>
                       <p className="font-bold">
@@ -622,7 +622,7 @@ export function AdminConsolePage() {
             }) => (
               <div
                 key={r._id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#000000]"
               >
                 <div>
                   <p className="font-bold">
@@ -723,7 +723,7 @@ export function AdminConsolePage() {
               (s: { id: string; name: string; schemaVersion: string; active: boolean }) => (
                 <div
                   key={s.id}
-                  className="rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+                  className="rounded-xl border border-[#CBD5E1] p-3 text-xs dark:border-[#2C4057] dark:bg-[#000000]"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold">{s.name}</span>
@@ -762,7 +762,7 @@ export function AdminConsolePage() {
               }) => (
                 <div
                   key={log._id}
-                  className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#0B1322]"
+                  className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#000000]"
                 >
                   <span>
                     <strong>{log.action}</strong> ({log.actorRole} → {log.targetType})

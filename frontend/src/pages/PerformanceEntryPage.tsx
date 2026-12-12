@@ -313,8 +313,8 @@ export function PerformanceEntryPage() {
               onClick={() => handleSportTab(s)}
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold capitalize transition ${
                 sport === s
-                  ? "border-[#087E59] bg-[#087E59] text-white dark:border-[#44E6B3] dark:bg-[#44E6B3] dark:text-[#0B1322]"
-                  : "border-[#CBD5E1] bg-white text-[#15283B] hover:border-[#087E59] dark:border-[#2C4057] dark:bg-[#142235] dark:text-[#EAF1FA] dark:hover:border-[#44E6B3]"
+                  ? "border-[#56735A] bg-[#56735A] text-white dark:border-[#6F9076] dark:bg-[#56735A] dark:text-white"
+                  : "border-[#CBD5E1] bg-white text-[#15283B] hover:border-[#56735A] dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#EAF1FA] dark:hover:border-[#6F9076]"
               }`}
             >
               <SportIcon sport={s} className="h-4 w-4" />
@@ -463,7 +463,7 @@ export function PerformanceEntryPage() {
                 {derivedPreview.map((item) => (
                   <div
                     key={item.label}
-                    className="flex items-center justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+                    className="flex items-center justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 text-xs dark:border-[#2C4057] dark:bg-[#000000]"
                   >
                     <span className="text-[#64748B] dark:text-[#A4B7CE]">{item.label}</span>
                     <span className="font-semibold text-[#15283B] dark:text-[#EAF1FA]">
@@ -490,7 +490,7 @@ export function PerformanceEntryPage() {
                   {records.slice(0, 4).map((r) => (
                     <div
                       key={r._id}
-                      className="flex items-center justify-between rounded-xl border border-[#CBD5E1] p-2.5 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+                      className="flex items-center justify-between rounded-xl border border-[#CBD5E1] p-2.5 text-xs dark:border-[#2C4057] dark:bg-[#000000]"
                     >
                       <div className="min-w-0">
                         <p className="truncate font-medium">{r.competitionName}</p>

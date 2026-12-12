@@ -180,7 +180,7 @@ export function EvaluationDetailPage() {
           <Card className="space-y-4 lg:col-span-7">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+                <Sparkles className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
                 <h2 className="font-display text-lg font-bold">Exact contributions</h2>
               </div>
               <Badge tone="neutral">Deterministic baseline</Badge>
@@ -207,14 +207,14 @@ export function EvaluationDetailPage() {
                     <Bar
                       dataKey="contribution"
                       name="Weighted Contribution"
-                      fill="#44E6B3"
+                      fill="#6F9076"
                       radius={[4, 4, 0, 0]}
                       isAnimationActive={false}
                     />
                     <Bar
                       dataKey="normalized"
                       name="Normalized (0-100)"
-                      fill="#3B82F6"
+                      fill="#5D778F"
                       radius={[4, 4, 0, 0]}
                       isAnimationActive={false}
                     />
@@ -224,12 +224,12 @@ export function EvaluationDetailPage() {
             )}
 
             {/* Formula Equation Card matching Blueprint Screen 11 */}
-            <div className="rounded-xl border border-[#CBD5E1] bg-slate-50 p-3.5 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]">
+            <div className="rounded-xl border border-[#CBD5E1] bg-slate-50 p-3.5 text-xs dark:border-[#2C4057] dark:bg-[#000000]">
               <p className="font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A4B7CE]">
                 Composite equation
               </p>
               {eqReady && typeof tds === "number" ? (
-                <p className="mt-1 font-mono text-sm font-bold text-[#087E59] dark:text-[#44E6B3]">
+                <p className="mt-1 font-mono text-sm font-bold text-[#56735A] dark:text-[#6F9076]">
                   {eqTermPerf} (Perf × 0.5) + {eqTermImp} (Imp × 0.3) + {eqTermCons} (Cons × 0.2) ={" "}
                   {tds.toFixed(1)} / 100
                 </p>
@@ -245,7 +245,7 @@ export function EvaluationDetailPage() {
           <div className="space-y-4 lg:col-span-5">
             <Card className="space-y-3">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#087E59] dark:text-[#44E6B3]" />
+                <ShieldCheck className="h-4 w-4 text-[#56735A] dark:text-[#6F9076]" />
                 <h2 className="font-display text-base font-bold">Evidence confidence</h2>
               </div>
               <Badge tone="blue">{evalDoc.confidence?.level ?? "Unknown"}</Badge>
@@ -272,7 +272,7 @@ export function EvaluationDetailPage() {
                 {(evalDoc.explanation?.topStrengths ?? []).length > 0 ? (
                   evalDoc.explanation.topStrengths.map((s) => (
                     <li key={s.key} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087E59] dark:text-[#44E6B3]" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#56735A] dark:text-[#6F9076]" />
                       <span>
                         <strong>{s.label}:</strong> {s.reason}
                       </span>
@@ -295,7 +295,7 @@ export function EvaluationDetailPage() {
               </ul>
               <Link
                 to="/methodology"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#3B82F6] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#5D778F] hover:underline"
               >
                 Inspect formula & limitations <ArrowRight className="h-3.5 w-3.5" />
               </Link>

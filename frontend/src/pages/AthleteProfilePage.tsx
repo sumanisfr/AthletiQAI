@@ -203,8 +203,8 @@ export function AthleteProfilePage() {
         <Card>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#087E59]/15 font-display text-xl font-extrabold text-[#087E59] dark:bg-[#44E6B3]/15 dark:text-[#44E6B3]">
-                {initials || "AQ"}
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#56735A]/15 font-display text-xl font-extrabold text-[#56735A] dark:bg-[#203828] dark:text-[#EAF1FA]">
+                {initials || "U"}
               </div>
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
@@ -260,8 +260,8 @@ export function AthleteProfilePage() {
                 onClick={() => setTab(tabKey)}
                 className={`whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                   tab === tabKey
-                    ? "bg-[#087E59] text-white dark:bg-[#44E6B3] dark:text-[#0B1322]"
-                    : "text-[#64748B] hover:bg-slate-100 dark:text-[#A4B7CE] dark:hover:bg-[#0B1322]"
+                    ? "bg-[#56735A] text-white dark:bg-[#56735A] dark:text-white"
+                    : "text-[#64748B] hover:bg-slate-100 dark:text-[#A4B7CE] dark:hover:bg-[#000000]"
                 }`}
               >
                 {label}
@@ -286,7 +286,7 @@ export function AthleteProfilePage() {
                 ].map(([label, val]) => (
                   <div
                     key={String(label)}
-                    className="rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#0B1322]"
+                    className="rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#000000]"
                   >
                     <p className="text-[11px] text-[#64748B] dark:text-[#A4B7CE]">{label}</p>
                     <p className="mt-1 font-display text-lg font-bold">
@@ -301,19 +301,19 @@ export function AthleteProfilePage() {
             <Card className="space-y-4 lg:col-span-5">
               <h2 className="font-display text-lg font-bold">Personal bests & readiness</h2>
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#0B1322]">
+                <div className="flex justify-between rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#000000]">
                   <span className="text-[#64748B] dark:text-[#A4B7CE]">Trials availability</span>
-                  <span className="font-semibold text-[#087E59] dark:text-[#44E6B3]">
+                  <span className="font-semibold text-[#56735A] dark:text-[#6F9076]">
                     {profile.availabilityForTrials ? "Available" : "Not listed"}
                   </span>
                 </div>
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#0B1322]">
+                <div className="flex justify-between rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#000000]">
                   <span className="text-[#64748B] dark:text-[#A4B7CE]">Data confidence</span>
                   <span className="font-semibold uppercase">
                     {profile.latestScores?.confidenceLevel ?? "Pending"}
                   </span>
                 </div>
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#0B1322]">
+                <div className="flex justify-between rounded-xl border border-[#CBD5E1] p-3 dark:border-[#2C4057] dark:bg-[#000000]">
                   <span className="text-[#64748B] dark:text-[#A4B7CE]">Competition level</span>
                   <span className="font-semibold capitalize">
                     {profile.competitionLevel.replace("_", " ")}
@@ -323,7 +323,7 @@ export function AthleteProfilePage() {
               {isSelf && (
                 <div className="border-t border-[#CBD5E1] pt-3 dark:border-[#2C4057]">
                   <div className="flex items-center gap-2 text-xs font-semibold">
-                    <Lock className="h-3.5 w-3.5 text-[#3B82F6]" />
+                    <Lock className="h-3.5 w-3.5 text-[#5D778F]" />
                     <span>Profile Visibility</span>
                   </div>
                   <select
@@ -354,7 +354,7 @@ export function AthleteProfilePage() {
               {isSelf && (
                 <Link
                   to="/performance/new"
-                  className="text-xs font-semibold text-[#087E59] hover:underline dark:text-[#44E6B3]"
+                  className="text-xs font-semibold text-[#56735A] hover:underline dark:text-[#6F9076]"
                 >
                   + Log record
                 </Link>
@@ -373,7 +373,7 @@ export function AthleteProfilePage() {
                 }) => (
                   <div
                     key={r._id}
-                    className="flex items-center justify-between rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                    className="flex items-center justify-between rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
                   >
                     <div>
                       <p className="font-medium">{r.competitionName}</p>
@@ -435,7 +435,7 @@ export function AthleteProfilePage() {
                   }) => (
                     <div
                       key={a._id}
-                      className="flex items-center justify-between rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                      className="flex items-center justify-between rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
                     >
                       <div>
                         <p className="font-medium">{a.title}</p>
@@ -464,7 +464,7 @@ export function AthleteProfilePage() {
               {coachFeedback.map((fb) => (
                 <div
                   key={fb._id}
-                  className="rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                  className="rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
                 >
                   <p>{fb.content}</p>
                   <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#A4B7CE]">
@@ -480,7 +480,7 @@ export function AthleteProfilePage() {
         {(tab === "media" || isSelf) && isSelf && (
           <Card className="space-y-4">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-[#087E59] dark:text-[#44E6B3]" />
+              <ShieldCheck className="h-5 w-5 text-[#56735A] dark:text-[#6F9076]" />
               <h2 className="font-display text-lg font-bold">
                 Supporting certificates & file sharing
               </h2>
@@ -524,7 +524,7 @@ export function AthleteProfilePage() {
                 }) => (
                   <div
                     key={doc._id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
                   >
                     <div>
                       <p className="font-medium">{doc.title}</p>
@@ -596,7 +596,7 @@ export function AthleteProfilePage() {
                 (n: { _id: string; content: string; isPrivate?: boolean; createdAt: string }) => (
                   <div
                     key={n._id}
-                    className="rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                    className="rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <p>{n.content}</p>

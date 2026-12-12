@@ -5,18 +5,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: "#0B1322",
-        surfaceDark: "#142235",
+        navy: "#000000",
+        surfaceDark: "#000000",
         borderDark: "#2C4057",
-        emeraldAccent: "#44E6B3",
-        emeraldLight: "#087E59",
-        electricBlue: "#3B82F6",
+        emeraldAccent: "#6F9076",
+        emeraldLight: "#56735A",
+        electricBlue: "#5D778F",
         lightBg: "#EAF0F6",
         textPrimary: "#15283B",
         textDarkPrimary: "#EAF1FA",
         textDarkMuted: "#A4B7CE",
         textSecondary: "#64748B",
-        warningAmber: "#F59E0B",
+        warningAmber: "#997444",
         errorRed: "#EF4444",
       },
       fontFamily: {

@@ -134,7 +134,7 @@ export function DiscoveryPage() {
                 setSport(e.target.value);
                 setPage(1);
               }}
-              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#15283B] dark:border-[#2C4057] dark:bg-[#0B1322] dark:text-[#EAF1FA]"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#15283B] dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#EAF1FA]"
             >
               <option value="">All Sports</option>
               <option value="cricket">Cricket</option>
@@ -149,7 +149,7 @@ export function DiscoveryPage() {
                 setStateFilter(e.target.value);
                 setPage(1);
               }}
-              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#15283B] dark:border-[#2C4057] dark:bg-[#0B1322] dark:text-[#EAF1FA]"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#15283B] dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#EAF1FA]"
             />
             <input
               type="number"
@@ -159,7 +159,7 @@ export function DiscoveryPage() {
                 setMinPerf(e.target.value);
                 setPage(1);
               }}
-              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#15283B] dark:border-[#2C4057] dark:bg-[#0B1322] dark:text-[#EAF1FA]"
+              className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#15283B] dark:border-[#2C4057] dark:bg-[#000000] dark:text-[#EAF1FA]"
             />
             <div className="flex items-center justify-between gap-2">
               <label className="flex items-center gap-1.5 text-xs font-medium">
@@ -195,7 +195,7 @@ export function DiscoveryPage() {
               value={presetName}
               onChange={(e) => setPresetName(e.target.value)}
               placeholder="Save filter preset name..."
-              className="max-w-xs flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs dark:border-[#2C4057] dark:bg-[#0B1322]"
+              className="max-w-xs flex-1 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs dark:border-[#2C4057] dark:bg-[#000000]"
             />
             <Button size="sm" variant="outline" onClick={handleSaveSearch} disabled={!presetName.trim()}>
               <Bookmark className="h-3.5 w-3.5" /> Save search
@@ -231,7 +231,7 @@ export function DiscoveryPage() {
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#087E59]/15 text-xs font-bold text-[#087E59] dark:bg-[#44E6B3]/15 dark:text-[#44E6B3]">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#56735A]/15 text-xs font-bold text-[#56735A] dark:bg-[#203828] dark:text-[#EAF1FA]">
                             {initials}
                           </span>
                           <div>
@@ -249,7 +249,7 @@ export function DiscoveryPage() {
                         <Badge tone="neutral">{a.competitionLevel.replace("_", " ")}</Badge>
                       </div>
 
-                      <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl border border-[#CBD5E1] p-2.5 text-center text-xs dark:border-[#2C4057] dark:bg-[#0B1322]">
+                      <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl border border-[#CBD5E1] p-2.5 text-center text-xs dark:border-[#2C4057] dark:bg-[#000000]">
                         <div>
                           <p className="text-[#64748B] dark:text-[#A4B7CE]">Perf</p>
                           <p className="font-bold">
@@ -264,7 +264,7 @@ export function DiscoveryPage() {
                         </div>
                         <div>
                           <p className="text-[#64748B] dark:text-[#A4B7CE]">TDS</p>
-                          <p className="font-bold text-[#087E59] dark:text-[#44E6B3]">
+                          <p className="font-bold text-[#56735A] dark:text-[#6F9076]">
                             {a.latestScores?.talentDiscoveryScore?.toFixed(1) ?? "—"}
                           </p>
                         </div>
@@ -342,7 +342,7 @@ export function EmergingTalentPage() {
           <select
             value={sport}
             onChange={(e) => setSport(e.target.value)}
-            className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#142235]"
+            className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
           >
             <option value="">All Sports</option>
             <option value="cricket">Cricket</option>
@@ -353,9 +353,9 @@ export function EmergingTalentPage() {
         </div>
 
         {/* Blueprint Screen 16 Explanatory Banner */}
-        <Card className="border-emerald-300 dark:border-[#44E6B3]/40">
+        <Card className="border-emerald-300 dark:border-[#6F9076]/40">
           <div className="flex items-start gap-3">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#087E59] dark:text-[#44E6B3]" />
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#56735A] dark:text-[#6F9076]" />
             <div className="space-y-1 text-xs text-[#64748B] dark:text-[#A4B7CE]">
               <p className="font-semibold text-[#15283B] dark:text-[#EAF1FA]">
                 Why these profiles appear
@@ -563,7 +563,7 @@ export function CompareAndShortlistsPage() {
                           : "100m"
                   );
                 }}
-                className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
               >
                 <option value="athletics">Athletics</option>
                 <option value="cricket">Cricket</option>
@@ -574,7 +574,7 @@ export function CompareAndShortlistsPage() {
                 value={position}
                 onChange={(e) => setPosition(e.target.value)}
                 placeholder="Position / Event"
-                className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
               />
             </div>
             <div className="flex flex-wrap gap-2">
@@ -597,8 +597,8 @@ export function CompareAndShortlistsPage() {
                 onClick={() => toggleSelect(a._id)}
                 className={`rounded-xl border p-3 text-left text-xs transition ${
                   selectedIds.includes(a._id)
-                    ? "border-[#087E59] bg-emerald-50 dark:border-[#44E6B3] dark:bg-[#44E6B3]/15"
-                    : "border-[#CBD5E1] dark:border-[#2C4057] dark:bg-[#0B1322]"
+                    ? "border-[#56735A] bg-emerald-50 dark:border-[#6F9076] dark:bg-[#203828]"
+                    : "border-[#CBD5E1] dark:border-[#2C4057] dark:bg-[#000000]"
                 }`}
               >
                 <p className="font-bold">{a.fullName}</p>
@@ -623,8 +623,8 @@ export function CompareAndShortlistsPage() {
                           key={c.athlete._id}
                           name={c.athlete.fullName}
                           dataKey={c.athlete.fullName}
-                          stroke={["#44E6B3", "#3B82F6", "#F59E0B", "#EF4444"][idx % 4]}
-                          fill={["#44E6B3", "#3B82F6", "#F59E0B", "#EF4444"][idx % 4]}
+                          stroke={["#6F9076", "#5D778F", "#997444", "#EF4444"][idx % 4]}
+                          fill={["#6F9076", "#5D778F", "#997444", "#EF4444"][idx % 4]}
                           fillOpacity={0.2}
                           isAnimationActive={false}
                         />
@@ -724,7 +724,7 @@ export function CompareAndShortlistsPage() {
               }) => (
                 <div
                   key={sl._id}
-                  className="rounded-xl border border-[#CBD5E1] p-4 dark:border-[#2C4057] dark:bg-[#0B1322]"
+                  className="rounded-xl border border-[#CBD5E1] p-4 dark:border-[#2C4057] dark:bg-[#000000]"
                 >
                   <p className="font-bold">{sl.name}</p>
                   <div className="mt-2 space-y-2">
@@ -737,7 +737,7 @@ export function CompareAndShortlistsPage() {
                         <div key={item._id} className="flex items-center justify-between text-xs">
                           <Link
                             to={`/athletes/${item.athleteId?._id}`}
-                            className="font-medium text-[#3B82F6] hover:underline"
+                            className="font-medium text-[#5D778F] hover:underline"
                           >
                             {item.athleteId?.fullName}
                           </Link>

@@ -15,7 +15,7 @@ export function SportInfoPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#3B82F6] hover:underline">
+      <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5D778F] hover:underline">
         <ArrowLeft className="h-4 w-4" /> Back to Home
       </Link>
 

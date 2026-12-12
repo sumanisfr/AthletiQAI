@@ -132,7 +132,7 @@ export function VideoAnalysisPage() {
                 <img
                   src={selectedOverlay}
                   alt="OpenCV annotated silhouette motion overlay"
-                  className="max-h-72 w-full rounded-xl border border-[#CBD5E1] bg-[#0B1322] object-contain dark:border-[#2C4057]"
+                  className="max-h-72 w-full rounded-xl border border-[#CBD5E1] bg-[#0B1322] object-contain dark:border-[#2C4057] dark:bg-black"
                 />
                 <Button size="sm" variant="ghost" onClick={() => setSelectedOverlay(null)}>
                   Hide overlay
@@ -165,32 +165,32 @@ export function VideoAnalysisPage() {
             <h2 className="font-display text-base font-bold">Analysis job</h2>
             {activeVideo ? (
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#0B1322]">
+                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#000000]">
                   <span className="text-[#64748B] dark:text-[#A4B7CE]">Pipeline</span>
                   <span className="font-semibold">{activeVideo.analysisType}</span>
                 </div>
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#0B1322]">
+                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#000000]">
                   <span className="text-[#64748B] dark:text-[#A4B7CE]">Cadence estimate</span>
                   <span className="font-semibold">
                     {activeVideo.analysisResult?.indicators?.estimatedCadenceSpm ?? "Unavailable"}{" "}
                     {activeVideo.analysisResult?.indicators?.estimatedCadenceSpm ? "spm" : ""}
                   </span>
                 </div>
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#0B1322]">
+                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#000000]">
                   <span className="text-[#64748B] dark:text-[#A4B7CE]">Stride symmetry</span>
                   <span className="font-semibold">
                     {activeVideo.analysisResult?.indicators?.strideSymmetryPct ?? "Unavailable"}
                     {activeVideo.analysisResult?.indicators?.strideSymmetryPct ? "%" : ""}
                   </span>
                 </div>
-                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#0B1322]">
+                <div className="flex justify-between rounded-xl border border-[#CBD5E1] px-3 py-2 dark:border-[#2C4057] dark:bg-[#000000]">
                   <span className="text-[#64748B] dark:text-[#A4B7CE]">Speed</span>
                   <span className="font-semibold text-amber-600 dark:text-amber-300">
                     Not calibrated
                   </span>
                 </div>
                 {activeVideo.analysisResult?.message && (
-                  <p className="rounded-xl bg-slate-50 p-3 text-[#64748B] dark:bg-[#0B1322] dark:text-[#A4B7CE]">
+                  <p className="rounded-xl bg-slate-50 p-3 text-[#64748B] dark:bg-[#000000] dark:text-[#A4B7CE]">
                     {activeVideo.analysisResult.message}
                   </p>
                 )}
@@ -287,13 +287,13 @@ export function VideoAnalysisPage() {
               {videos.map((v) => (
                 <div
                   key={v._id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#0B1322]"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] p-3 text-sm dark:border-[#2C4057] dark:bg-[#000000]"
                 >
                   <div>
                     <button
                       type="button"
                       onClick={() => navigate(`/videos/${v._id}`)}
-                      className="font-semibold hover:text-[#087E59] dark:hover:text-[#44E6B3]"
+                      className="font-semibold hover:text-[#56735A] dark:hover:text-[#6F9076]"
                     >
                       {v.title}
                     </button>
@@ -443,7 +443,7 @@ export function ReportsPage() {
                       <div className="space-y-5">
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
                           <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-[#087E59]">
+                            <p className="text-xs font-bold uppercase tracking-wider text-[#56735A]">
                               AthletiQ AI • Immutable Evaluation Snapshot
                             </p>
                             <h2 className="mt-1 font-display text-2xl font-extrabold text-[#15283B]">
@@ -466,7 +466,7 @@ export function ReportsPage() {
                             <button
                               type="button"
                               onClick={() => handleDownloadPdf(String(selectedReport._id))}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#087E59] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#06694a]"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-[#56735A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#48624C]"
                             >
                               <Download className="h-3.5 w-3.5" /> Download PDF
                             </button>
@@ -547,8 +547,8 @@ export function ReportsPage() {
                       key={String(r._id)}
                       className={`rounded-xl border p-3 text-xs transition ${
                         String(selectedReport?._id) === String(r._id)
-                          ? "border-[#087E59] bg-emerald-50/40 dark:border-[#44E6B3] dark:bg-[#44E6B3]/10"
-                          : "border-[#CBD5E1] dark:border-[#2C4057] dark:bg-[#0B1322]"
+                          ? "border-[#56735A] bg-emerald-50/40 dark:border-[#6F9076] dark:bg-[#19281C]"
+                          : "border-[#CBD5E1] dark:border-[#2C4057] dark:bg-[#000000]"
                       }`}
                     >
                       <button
